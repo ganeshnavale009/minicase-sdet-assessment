@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "receipt_date": {
+      "value": "2026-02-02",
+      "confidence": "High"
+    },
+    "reporter_type": {
+      "value": 2,
+      "label": "Pharmacist",
+      "confidence": "High"
+    },
+    "patient_age": {
+      "value": 67,
+      "confidence": "High"
+    },
+    "events": [
+      {
+        "term": {
+          "value": "Nausea",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-01-28",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
+          "value": "Dizziness",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-01-29",
+          "confidence": "High"
+        }
+      }
+    ]
+  }
+}

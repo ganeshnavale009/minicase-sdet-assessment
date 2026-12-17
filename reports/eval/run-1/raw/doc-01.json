@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "receipt_date": {
+      "value": "2026-03-14",
+      "confidence": "High"
+    },
+    "reporter_type": {
+      "value": 1,
+      "label": "Physician",
+      "confidence": "High"
+    },
+    "patient_age": {
+      "value": 54,
+      "confidence": "High"
+    },
+    "events": [
+      {
+        "term": {
+          "value": "Blurred vision",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-03-11",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
+          "value": "Severe headache",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-03-10",
+          "confidence": "High"
+        }
+      }
+    ]
+  }
+}

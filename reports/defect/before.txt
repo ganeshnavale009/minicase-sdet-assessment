@@ -1,0 +1,67 @@
+﻿# D1 BEFORE the fix
+# commit: 23369cabbd2cadb44c34d67d26ea50b209692d01
+# app/ and web/ identical to tag 'baseline' (git diff --quiet baseline HEAD -- app web): True
+# command: python -m pytest tests/api/test_d1_event_edit_with_delete.py tests/browser/test_d1_edit_with_delete.py -v -p no:cacheprovider --tb=short
+# exit code: 1
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\somes\Desktop\SDET-Assessment\MiniCase\.venv\Scripts\python.exe
+rootdir: C:\Users\somes\Desktop\SDET-Assessment\MiniCase
+configfile: pyproject.toml
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 5 items
+
+tests/api/test_d1_event_edit_with_delete.py::test_D1_edit_middle_event_and_delete_last_keeps_untouched_sibling FAILED [ 20%]
+tests/api/test_d1_event_edit_with_delete.py::test_D1_edit_last_event_and_delete_first_applies_the_edit FAILED [ 40%]
+tests/api/test_d1_event_edit_with_delete.py::test_D1_nearby_edit_first_event_and_delete_last_already_correct PASSED [ 60%]
+tests/api/test_d1_event_edit_with_delete.py::test_D1_nearby_delete_with_new_event_and_unknown_id_rejected PASSED [ 80%]
+tests/browser/test_d1_edit_with_delete.py::test_BW5_D1_edit_one_event_and_delete_another_in_one_save[chromium] FAILED [100%]
+
+================================== FAILURES ===================================
+______ test_D1_edit_middle_event_and_delete_last_keeps_untouched_sibling ______
+tests\api\test_d1_event_edit_with_delete.py:34: in test_D1_edit_middle_event_and_delete_last_keeps_untouched_sibling
+    assert {k: fresh[first][k] for k in FIELDS} == original_first, "untouched sibling event was overwritten"
+E   AssertionError: untouched sibling event was overwritten
+E   assert {'term': 'Nau... '2026-02-26'} == {'term': 'Hea... '2026-02-20'}
+E     
+E     Differing items:
+E     {'term': 'Nausea edited 02f49ab7'} != {'term': 'Headache 5ed34166'}
+E     {'onset_date': '2026-02-26'} != {'onset_date': '2026-02-20'}
+E     {'serious': True} != {'serious': False}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)...
+E     
+E     ...Full output truncated, use '-vv' to show
+__________ test_D1_edit_last_event_and_delete_first_applies_the_edit __________
+tests\api\test_d1_event_edit_with_delete.py:48: in test_D1_edit_last_event_and_delete_first_applies_the_edit
+    assert {k: fresh[last][k] for k in FIELDS} == {k: edit[k] for k in FIELDS}, "edit was lost"
+E   AssertionError: edit was lost
+E   assert {'term': 'Ras... '2026-02-20'} == {'term': 'Ras... '2026-02-27'}
+E     
+E     Differing items:
+E     {'term': 'Rash 0567bf2f'} != {'term': 'Rash edited 801f5786'}
+E     {'onset_date': '2026-02-20'} != {'onset_date': '2026-02-27'}
+E     {'serious': False} != {'serious': True}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)...
+E     
+E     ...Full output truncated, use '-vv' to show
+_____ test_BW5_D1_edit_one_event_and_delete_another_in_one_save[chromium] _____
+tests\browser\test_d1_edit_with_delete.py:28: in test_BW5_D1_edit_one_event_and_delete_another_in_one_save
+    assert (stored[edited]["term"], stored[edited]["serious"]) == (new_term, True), \
+E   AssertionError: page said Saved. but the edit is not stored
+E   assert ('Vomiting 8cfd5348', False) == ('Vomiting ed...4cb0a0', True)
+E     
+E     At index 0 diff: 'Vomiting 8cfd5348' != 'Vomiting edited 704cb0a0'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E     -     'Vomiting edited 704cb0a0',
+E     -     True,...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ===========================
+FAILED tests/api/test_d1_event_edit_with_delete.py::test_D1_edit_middle_event_and_delete_last_keeps_untouched_sibling
+FAILED tests/api/test_d1_event_edit_with_delete.py::test_D1_edit_last_event_and_delete_first_applies_the_edit
+FAILED tests/browser/test_d1_edit_with_delete.py::test_BW5_D1_edit_one_event_and_delete_another_in_one_save[chromium]
+========================= 3 failed, 2 passed in 1.93s =========================
+

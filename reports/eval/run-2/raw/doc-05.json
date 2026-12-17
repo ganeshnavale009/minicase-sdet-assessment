@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "receipt_date": {
+      "value": "2026-03-18",
+      "confidence": "Low"
+    },
+    "reporter_type": {
+      "value": 1,
+      "label": "Physician",
+      "confidence": "High"
+    },
+    "patient_age": {
+      "value": 45,
+      "confidence": "High"
+    },
+    "events": [
+      {
+        "term": {
+          "value": "Fatigue",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-02-15",
+          "confidence": "Low"
+        }
+      },
+      {
+        "term": {
+          "value": "Hepatic enzyme increased",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": true,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-03-02",
+          "confidence": "High"
+        }
+      }
+    ]
+  }
+}

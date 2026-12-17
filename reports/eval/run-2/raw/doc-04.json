@@ -1,0 +1,33 @@
+{
+  "fields": {
+    "receipt_date": {
+      "value": "2026-05-06",
+      "confidence": "High"
+    },
+    "reporter_type": {
+      "value": 5,
+      "label": "Consumer",
+      "confidence": "Low"
+    },
+    "patient_age": {
+      "value": null,
+      "confidence": "Low"
+    },
+    "events": [
+      {
+        "term": {
+          "value": "Itchy rash on both arms",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-05-02",
+          "confidence": "High"
+        }
+      }
+    ]
+  }
+}

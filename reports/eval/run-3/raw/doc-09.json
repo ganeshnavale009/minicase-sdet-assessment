@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "receipt_date": {
+      "value": "2026-07-08",
+      "confidence": "High"
+    },
+    "reporter_type": {
+      "value": 3,
+      "label": "Other Health Professional",
+      "confidence": "High"
+    },
+    "patient_age": {
+      "value": 8,
+      "confidence": "High"
+    },
+    "events": [
+      {
+        "term": {
+          "value": "Febrile convulsion",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": true,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-07-02",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
+          "value": "High fever",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-07-01",
+          "confidence": "High"
+        }
+      }
+    ]
+  }
+}

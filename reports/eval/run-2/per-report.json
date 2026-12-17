@@ -1,0 +1,1265 @@
+{
+  "doc-01.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-03-14",
+        "actual": "2026-03-14",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 1,
+        "actual": 1,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 54,
+        "actual": 54,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[1] 'Severe headache'",
+        "expected": "Severe headache",
+        "actual": "Severe headache",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[1] 'Severe headache'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[1] 'Severe headache'",
+        "expected": "2026-03-10",
+        "actual": "2026-03-10",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[0] 'Blurred vision'",
+        "expected": "Blurred vision",
+        "actual": "Blurred vision",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[0] 'Blurred vision'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[0] 'Blurred vision'",
+        "expected": "2026-03-11",
+        "actual": "2026-03-11",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-01.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-02.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-02-02",
+        "actual": "2026-02-02",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 2,
+        "actual": 2,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 67,
+        "actual": 67,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[0] 'Nausea'",
+        "expected": "Nausea",
+        "actual": "Nausea",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[0] 'Nausea'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[0] 'Nausea'",
+        "expected": "2026-01-28",
+        "actual": "2026-01-28",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[1] 'Dizziness'",
+        "expected": "Dizziness",
+        "actual": "Dizziness",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[1] 'Dizziness'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[1] 'Dizziness'",
+        "expected": "2026-01-29",
+        "actual": "2026-01-29",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-02.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-03.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-04-22",
+        "actual": "2026-04-22",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 3,
+        "actual": 3,
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 71,
+        "actual": 71,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[0] 'Shortness of breath'",
+        "expected": "Shortness of breath",
+        "actual": "Shortness of breath",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[0] 'Shortness of breath'",
+        "expected": true,
+        "actual": null,
+        "confidence": "Low",
+        "outcome": "missing",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[0] 'Shortness of breath'",
+        "expected": "2026-04-18",
+        "actual": "2026-04-18",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[1] 'Ankle swelling'",
+        "expected": "Ankle swelling",
+        "actual": "Ankle swelling",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[1] 'Ankle swelling'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[1] 'Ankle swelling'",
+        "expected": "2026-04-15",
+        "actual": "2026-04-15",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-03.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 1,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-04.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-05-06",
+        "actual": "2026-05-06",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-04.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 5,
+        "actual": 5,
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-04.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": null,
+        "actual": null,
+        "confidence": "Low",
+        "outcome": "absent",
+        "report": "doc-04.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[0] 'Itchy rash on both arms'",
+        "expected": "Itchy rash on both arms",
+        "actual": "Itchy rash on both arms",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-04.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[0] 'Itchy rash on both arms'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-04.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[0] 'Itchy rash on both arms'",
+        "expected": "2026-05-02",
+        "actual": "2026-05-02",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-04.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 0,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 1
+      },
+      "events.term": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-05.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-03-18",
+        "actual": "2026-03-18",
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 1,
+        "actual": 1,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 45,
+        "actual": 45,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[1] 'Hepatic enzyme increased'",
+        "expected": "Hepatic enzyme increased",
+        "actual": "Hepatic enzyme increased",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[1] 'Hepatic enzyme increased'",
+        "expected": true,
+        "actual": true,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[1] 'Hepatic enzyme increased'",
+        "expected": "2026-02-03",
+        "actual": "2026-03-02",
+        "confidence": "High",
+        "outcome": "wrong",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[0] 'Fatigue'",
+        "expected": "Fatigue",
+        "actual": "Fatigue",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[0] 'Fatigue'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[0] 'Fatigue'",
+        "expected": "2026-02-15",
+        "actual": "2026-02-15",
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-05.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 1,
+        "wrong": 1,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-06.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-06-01",
+        "actual": "2026-06-01",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-06.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 4,
+        "actual": 4,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-06.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 38,
+        "actual": 38,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-06.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[0] 'Severe allergic reaction (anaphylaxis)'",
+        "expected": "Severe allergic reaction (anaphylaxis)",
+        "actual": "Severe allergic reaction (anaphylaxis)",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-06.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[0] 'Severe allergic reaction (anaphylaxis)'",
+        "expected": true,
+        "actual": true,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-06.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[0] 'Severe allergic reaction (anaphylaxis)'",
+        "expected": "2026-01-20",
+        "actual": "2026-01-20",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-06.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-07.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-04-15",
+        "actual": "2026-04-15",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 1,
+        "actual": 1,
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 80,
+        "actual": 80,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
+        "expected": "Fall with hip fracture",
+        "actual": "Fall with hip fracture",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
+        "expected": true,
+        "actual": true,
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
+        "expected": "2026-04-10",
+        "actual": "2026-04-10",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[1] 'Confusion'",
+        "expected": "Confusion",
+        "actual": "Confusion",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[1] 'Confusion'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[1] 'Confusion'",
+        "expected": "2026-04-09",
+        "actual": "2026-04-09",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-07.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-08.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-06-25",
+        "actual": "2026-06-25",
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 2,
+        "actual": 2,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 59,
+        "actual": 59,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[1] 'Muscle pain'",
+        "expected": "Muscle pain",
+        "actual": "Muscle pain",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[1] 'Muscle pain'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[1] 'Muscle pain'",
+        "expected": "2026-06-05",
+        "actual": "2026-05-06",
+        "confidence": "High",
+        "outcome": "wrong",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[0] 'Dark urine'",
+        "expected": "Dark urine",
+        "actual": "Dark urine",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[0] 'Dark urine'",
+        "expected": true,
+        "actual": true,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[0] 'Dark urine'",
+        "expected": "2026-06-20",
+        "actual": "2026-06-20",
+        "confidence": "Low",
+        "outcome": "correct",
+        "report": "doc-08.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 1,
+        "wrong": 1,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-09.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-07-08",
+        "actual": "2026-07-08",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 3,
+        "actual": 3,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 0,
+        "actual": 8,
+        "confidence": "High",
+        "outcome": "wrong",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[0] 'High fever'",
+        "expected": "High fever",
+        "actual": "High fever",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[0] 'High fever'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[0] 'High fever'",
+        "expected": "2026-07-01",
+        "actual": "2026-07-01",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[1] 'Febrile convulsion'",
+        "expected": "Febrile convulsion",
+        "actual": "Febrile convulsion",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[1] 'Febrile convulsion'",
+        "expected": true,
+        "actual": true,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[1] 'Febrile convulsion'",
+        "expected": "2026-07-02",
+        "actual": "2026-07-02",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-09.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 0,
+        "wrong": 1,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 2,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  },
+  "doc-10.txt": {
+    "values": [
+      {
+        "field": "receipt_date",
+        "where": "receipt_date",
+        "expected": "2026-03-03",
+        "actual": "2026-03-03",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "reporter_type",
+        "where": "reporter_type",
+        "expected": 1,
+        "actual": 1,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "patient_age",
+        "where": "patient_age",
+        "expected": 62,
+        "actual": 62,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[0] <-> output[2] 'Rash (maculopapular) on arms & legs'",
+        "expected": "Rash (maculopapular) on arms & legs",
+        "actual": "Rash (maculopapular) on arms & legs",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[0] <-> output[2] 'Rash (maculopapular) on arms & legs'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[0] <-> output[2] 'Rash (maculopapular) on arms & legs'",
+        "expected": "2026-03-01",
+        "actual": "2026-03-01",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[1] <-> output[1] 'Fever'",
+        "expected": "Fever",
+        "actual": "Fever",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[1] <-> output[1] 'Fever'",
+        "expected": false,
+        "actual": false,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[1] <-> output[1] 'Fever'",
+        "expected": "2026-03-01",
+        "actual": "2026-03-01",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.term",
+        "where": "label[2] <-> output[0] 'Low blood pressure'",
+        "expected": "Low blood pressure",
+        "actual": "Low blood pressure",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.serious",
+        "where": "label[2] <-> output[0] 'Low blood pressure'",
+        "expected": true,
+        "actual": true,
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      },
+      {
+        "field": "events.onset_date",
+        "where": "label[2] <-> output[0] 'Low blood pressure'",
+        "expected": "2026-03-02",
+        "actual": "2026-03-02",
+        "confidence": "High",
+        "outcome": "correct",
+        "report": "doc-10.txt"
+      }
+    ],
+    "counts": {
+      "receipt_date": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "reporter_type": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "patient_age": {
+        "correct": 1,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.term": {
+        "correct": 3,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.serious": {
+        "correct": 3,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      },
+      "events.onset_date": {
+        "correct": 3,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "absent": 0
+      }
+    }
+  }
+}

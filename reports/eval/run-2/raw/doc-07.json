@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "receipt_date": {
+      "value": "2026-04-15",
+      "confidence": "High"
+    },
+    "reporter_type": {
+      "value": 1,
+      "label": "Physician",
+      "confidence": "Low"
+    },
+    "patient_age": {
+      "value": 80,
+      "confidence": "High"
+    },
+    "events": [
+      {
+        "term": {
+          "value": "Fall with hip fracture",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": true,
+          "confidence": "Low"
+        },
+        "onset_date": {
+          "value": "2026-04-10",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
+          "value": "Confusion",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-04-09",
+          "confidence": "High"
+        }
+      }
+    ]
+  }
+}

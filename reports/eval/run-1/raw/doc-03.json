@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "receipt_date": {
+      "value": "2026-04-22",
+      "confidence": "High"
+    },
+    "reporter_type": {
+      "value": 3,
+      "label": "Other Health Professional",
+      "confidence": "Low"
+    },
+    "patient_age": {
+      "value": 71,
+      "confidence": "High"
+    },
+    "events": [
+      {
+        "term": {
+          "value": "Ankle swelling",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-04-15",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
+          "value": "Shortness of breath",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": null,
+          "confidence": "Low"
+        },
+        "onset_date": {
+          "value": "2026-04-18",
+          "confidence": "High"
+        }
+      }
+    ]
+  }
+}
