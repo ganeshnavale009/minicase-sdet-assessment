@@ -50,10 +50,12 @@ class Api:
     def patch(self, case_id: str, body: dict, role: str = "reviewer") -> requests.Response:
         return self.request("PATCH", f"/cases/{case_id}", role=role, json=body)
 
-    def case_count(self) -> int:
+    def case_ids(self) -> set[str]:
+        """IDs of all cases. Used to show a rejected request created no case; the suite runs
+        serially (no parallel workers), so no other test creates a case in between."""
         resp = self.request("GET", "/cases")
         assert resp.status_code == 200, resp.text
-        return len(resp.json())
+        return {c["case_id"] for c in resp.json()}
 
     def extract(self, text: str) -> requests.Response:
         return self.request("POST", "/extract", json={"text": text})

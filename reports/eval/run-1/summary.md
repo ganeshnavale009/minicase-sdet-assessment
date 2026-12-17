@@ -14,6 +14,6 @@
 
 | Report | Field | Value | Expected | Actual |
 |---|---|---|---|---|
-| doc-05.txt | events.onset_date | label[0] <-> output[1] 'Hepatic enzyme increased' | `"2026-02-03"` | `"2026-03-02"` |
-| doc-08.txt | events.onset_date | label[0] <-> output[0] 'Muscle pain' | `"2026-06-05"` | `"2026-05-06"` |
+| doc-05.txt | events.onset_date | label[0] <-> output[0] 'Hepatic enzyme increased' | `"2026-02-03"` | `"2026-03-02"` |
+| doc-08.txt | events.onset_date | label[0] <-> output[1] 'Muscle pain' | `"2026-06-05"` | `"2026-05-06"` |
 | doc-09.txt | patient_age | patient_age | `0` | `8` |

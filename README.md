@@ -13,7 +13,8 @@
 
 ### Prerequisites
 
-- Python 3.12 (verified: 3.12.10 on Windows 11; CI: `ubuntu-latest`, 3.12).
+- Python 3.12. Verified locally with 3.12.10 on Windows 11. The CI target is `ubuntu-latest` with 3.12
+  (see "Only verified locally" below).
 - About 200 MB for Playwright Chromium. Docker is not needed.
 
 ### Setup
@@ -45,7 +46,7 @@ It starts an isolated MiniCase (a new SQLite file in a fresh temp directory, a f
 CI runs the same command on every push and pull request. It publishes `SUMMARY.md` to the job
 summary and uploads `reports/run/` as the `minicase-evidence-N` artifact, whether the run passes or fails.
 
-Expected result on the submitted commit: `74 tests: 67 passed, 7 xfailed` (strict, linked to D2–D5, D7),
+Expected result on the submitted commit: `78 tests: 71 passed, 7 xfailed` (strict, linked to D2–D5, D7),
 eval gate PASS, exit 0.
 
 Single parts:
@@ -60,7 +61,7 @@ Single parts:
 | Service start | `/health` is not 200 within 30 s, or the server exits during start-up (exit 3) |
 | pytest | Any failed assertion or error. Also any **XPASS**: known-defect tests are `xfail(strict=True)`, so fixing D2–D5/D7 without removing the marker fails the build |
 | Eval: evaluator | Any `/extract` call that is not 200 or breaks the `Extraction` schema, a missing document or label, or any crash (exit 2) |
-| Eval: stable bound | In any of the 3 runs: pooled correct < 81 of 86, or wrong + extra > 3, or more than 3 High-confidence wrong or extra values (exit 1). See [EVAL.md](docs/EVAL.md#what-varies-and-the-ci-gate) |
+| Eval: stable gate | In any of the 3 runs, any value that is not correct and is not one of the 5 known deviations (3 deterministic errors, 2 random `serious` misses). Also: pooled correct < 81 of 86, wrong + extra > 3, or more than 3 High-confidence wrong or extra values (exit 1). See [EVAL.md](docs/EVAL.md#what-varies-and-the-ci-gate) |
 | Eval: scoring logic | `tests/eval/` fails (deterministic, synthetic fixtures) |
 
 The suite uses no sleeps, retries, shared resets or parallel workers. Waits use Playwright's
@@ -74,7 +75,7 @@ With D2 fixed temporarily, the strict xfail XPASSes and pytest exits 1.
 | Area | Files |
 |---|---|
 | Browser workflow | `tests/browser/test_review_workflow.py`: BW1 create from `documents/doc-01.txt` through the page; BW2 edit a scalar; BW3 add an event; BW4 delete an event. Each one reloads, reopens, asserts the page, reads the API, and checks untouched values and siblings by `record_id`. BW5 (`test_d1_edit_with_delete.py`) covers D1 in the page |
-| Contract | `tests/api/test_contract.py`: success and rejection for each operation. Status, content type and schema are validated against `openapi.yaml` |
+| Contract | `tests/api/test_contract.py`, plus every `assert_contract` call in the other API tests. Status, content type and schema are validated against `openapi.yaml` for: health 200; codelists 200/404; extract 200/422 (403 in roles); cases list 200/401; create 201 (403, 422 in roles and rules); case get 200/404; patch 200/404/422 (403 in roles); seed 201/403. `/test-api/reset` is never called (it would wipe the shared instance) |
 | Rules / boundaries | `tests/api/test_rules.py`: term 255 accepted / 256 rejected; age 0, 119 accepted, -1, 121 rejected, 120 (D4); receipt today / tomorrow; onset exactly 10 years before receipt / one day earlier; rejected edit keeps data; POST /cases draft rule |
 | Roles | `tests/api/test_roles.py`: 401 without a valid token; Reader can read; Reader denied extract, create and seed; Reader PATCH (D2) |
 | Storage | `tests/api/test_storage.py`: SQLite opened read-only (`mode=ro`) and compared with a fresh API read for a scalar and an event change |
@@ -82,7 +83,9 @@ With D2 fixed temporarily, the strict xfail XPASSes and pytest exits 1.
 | Eval | `tests/eval/`, `scripts/run_eval.py` |
 
 Each test creates its own records (seeded through `POST /test-api/seed` or the page), with unique
-terms. Assertions never depend on other tests' data.
+terms, and asserts only on those records. One exception is the "creates no case" checks for
+rejected requests. They compare the set of all case IDs before and after, so they rely on the suite
+running serially, which it does (no parallel workers; see D11).
 
 ### Ambiguities and the assumption tested
 
@@ -163,8 +166,8 @@ The API uses `Authorization: Bearer <token>` for the operations in `openapi.yaml
 | `catalog.json` | Field meanings, limits, required values and code IDs. |
 | `documents/`, `expected/` | Ten synthetic input reports and independently supplied reference values. |
 | `app/`, `web/` | FastAPI service, local extractor and browser UI. |
-| `tests/`, `pyproject.toml` | Empty test directory and suggested test dependencies. |
+| `tests/`, `pyproject.toml` | The submitted test suite and its pytest settings (empty in the starter). |
 | `POST /test-api/seed` | Set up an independently identifiable valid case; returns the generated case and IDs. |
 | `POST /test-api/reset` | Clears the **whole** instance. Use only on a disposable instance you own, outside concurrent tests. |
 
-For Python-based browser testing, one starting point is `python -m pip install pytest pytest-playwright requests pyyaml`, followed by `python -m playwright install chromium`. Add the exact setup and verification commands for your submission here. The starter intentionally contains no candidate tests or workflow.
+The exact setup and verification commands for this submission are in [Setup](#setup) and [One command](#one-command) above.

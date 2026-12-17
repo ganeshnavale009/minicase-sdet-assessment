@@ -21,6 +21,10 @@ Case with events A, B, C (record IDs in that order).
 |---|---|---|
 | edit B, delete C | A unchanged, B edited, C gone | **A overwritten with B's new values**, B unchanged, C gone |
 | edit C, delete A | B unchanged, C edited, A gone | C **unchanged (edit lost)**, A gone |
+
+Each regression test stops at its first failed assertion, so `before.txt` shows "A overwritten" and
+"C edit lost". The "B unchanged" part was observed in a manual API probe on the starter. The response
+listed the events as `[(A-id, 'B edited', True), (B-id, 'B', False)]`.
 | Page: delete row 1, edit row 2, Save | row 2 edited | "Saved." shown, row 2 **unchanged** after reload and in the API |
 | edit A, delete C (nearby, already correct) | A edited, B unchanged | correct (positions happen to line up) |
 

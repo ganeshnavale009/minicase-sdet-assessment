@@ -70,7 +70,7 @@
     {
       "report": "doc-08.txt",
       "field": "events.onset_date",
-      "where": "label[0] <-> output[1] 'Muscle pain'",
+      "where": "label[0] <-> output[0] 'Muscle pain'",
       "expected": "2026-06-05",
       "actual": "2026-05-06",
       "confidence": "High",
@@ -85,5 +85,25 @@
       "confidence": "High",
       "outcome": "wrong"
     }
+  ],
+  "deviations": [
+    [
+      "doc-05.txt",
+      "events.onset_date",
+      "Hepatic enzyme increased",
+      "wrong"
+    ],
+    [
+      "doc-08.txt",
+      "events.onset_date",
+      "Muscle pain",
+      "wrong"
+    ],
+    [
+      "doc-09.txt",
+      "patient_age",
+      null,
+      "wrong"
+    ]
   ]
 }

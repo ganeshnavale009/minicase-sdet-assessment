@@ -35,9 +35,25 @@ from testkit.server import Service  # noqa: E402
 # produce "missing", never "wrong" or "extra". That makes a second, exact bound stable:
 #   wrong + extra <= 3  (the three deterministic errors), so any new wrong or extra value fails,
 # and no High-confidence error beyond the three deterministic ones.
+# Counts alone would let a correct value turn "missing" while a random value happens to be correct.
+# So the main gate is exact: every value that is not correct (and not both-absent) must be one of
+# the KNOWN_DEVIATIONS below. Anything else fails, whatever the totals are.
 GATE_MIN_POOLED_CORRECT = 81
 GATE_MAX_WRONG_PLUS_EXTRA = 3
 GATE_MAX_HIGH_CONFIDENCE_ERRORS = 3
+KNOWN_DEVIATIONS = {
+    # deterministic, High confidence (findings E1, E2)
+    ("doc-05.txt", "events.onset_date", "Hepatic enzyme increased", "wrong"),
+    ("doc-08.txt", "events.onset_date", "Muscle pain", "wrong"),
+    ("doc-09.txt", "patient_age", None, "wrong"),
+    # random in the supplied extractor: True (correct) or None (missing), Low confidence (finding E3)
+    ("doc-03.txt", "events.serious", "Shortness of breath", "missing"),
+    ("doc-07.txt", "events.serious", "Fall with hip fracture", "missing"),
+}
+
+
+def deviation_key(row: dict) -> tuple:
+    return (row["report"], row["field"], row.get("term"), row["outcome"])
 
 
 def run_once(api: Api, docs: list[Path], labels: dict[str, dict], out: Path) -> dict:
@@ -69,6 +85,7 @@ def run_once(api: Api, docs: list[Path], labels: dict[str, dict], out: Path) -> 
         "high_confidence_errors": [
             {k: r[k] for k in ("report", "field", "where", "expected", "actual", "confidence", "outcome")}
             for r in scoring.high_confidence_errors(all_rows)],
+        "deviations": [list(deviation_key(r)) for r in all_rows if r["outcome"] not in ("correct", "absent")],
     }
     (out / "per-report.json").write_text(json.dumps(per_report, indent=2), encoding="utf-8")
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -121,7 +138,12 @@ def overall(summaries: list[dict], out: Path) -> tuple[str, bool]:
         if len(s["high_confidence_errors"]) > GATE_MAX_HIGH_CONFIDENCE_ERRORS:
             failures.append(f"run-{i + 1}: {len(s['high_confidence_errors'])} High-confidence errors "
                             f"> {GATE_MAX_HIGH_CONFIDENCE_ERRORS}")
+        for dev in s["deviations"]:
+            if tuple(dev) not in KNOWN_DEVIATIONS:
+                failures.append(f"run-{i + 1}: unexpected {dev[3]} value: {dev[0]} {dev[1]} {dev[2] or ''}".rstrip())
     lines += ["", "## Stable CI gate", "",
+              "- every run: each non-correct value is one of the 5 known deviations "
+              "(3 deterministic errors, 2 random `serious` misses; see docs/EVAL.md)",
               f"- every run: pooled correct >= {GATE_MIN_POOLED_CORRECT}",
               f"- every run: wrong + extra <= {GATE_MAX_WRONG_PLUS_EXTRA}",
               f"- every run: High-confidence wrong/extra values <= {GATE_MAX_HIGH_CONFIDENCE_ERRORS}",

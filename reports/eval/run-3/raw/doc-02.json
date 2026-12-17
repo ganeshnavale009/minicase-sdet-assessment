@@ -16,20 +16,6 @@
     "events": [
       {
         "term": {
-          "value": "Nausea",
-          "confidence": "High"
-        },
-        "serious": {
-          "value": false,
-          "confidence": "High"
-        },
-        "onset_date": {
-          "value": "2026-01-28",
-          "confidence": "High"
-        }
-      },
-      {
-        "term": {
           "value": "Dizziness",
           "confidence": "High"
         },
@@ -39,6 +25,20 @@
         },
         "onset_date": {
           "value": "2026-01-29",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
+          "value": "Nausea",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-01-28",
           "confidence": "High"
         }
       }

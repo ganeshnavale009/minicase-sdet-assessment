@@ -49,7 +49,7 @@ def test_storage_handle_is_read_only(db_ro):
         db_ro.execute("UPDATE cases SET patient_age = 0 WHERE 0")
 
 
-@pytest.mark.xfail(strict=True, reason="D3: patient_age is dropped when the same save changes events (docs/FINDINGS.md#d3)")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="D3: patient_age is dropped when the same save changes events (docs/FINDINGS.md#d3)")
 def test_age_and_new_event_saved_together_are_both_stored(api, db_ro):
     case = api.seed(events=[event(unique("Dizziness"))])
     term = unique("Tremor")

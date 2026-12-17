@@ -38,6 +38,19 @@ def test_get_case_success_and_unknown_case_404(api):
     assert "MC-9999" in body["errors"][0]["message"]
 
 
+def test_seed_success_matches_contract(api):
+    term = unique("Seeded")
+    resp = api.request("POST", "/test-api/seed", json={"receipt_date": "2026-03-01", "reporter_type": 5,
+                                                       "events": [event(term)]})
+    case = assert_contract(resp, "/test-api/seed", "post", 201)
+    assert case["reporter_type"] == 5 and [e["term"] for e in case["events"]] == [term]
+
+
+def test_patch_unknown_case_is_404(api):
+    body = assert_contract(api.patch("MC-9999", {"patient_age": 30}), "/cases/{case_id}", "patch", 404)
+    assert "MC-9999" in body["errors"][0]["message"]
+
+
 def test_list_cases_success_matches_contract(api):
     case = api.seed()
     rows = assert_contract(api.request("GET", "/cases"), "/cases", "get", 200)
@@ -79,10 +92,10 @@ def test_health_is_public(api):
     assert body == {"status": "ok"}
 
 
-@pytest.mark.xfail(strict=True, reason="D7: malformed extraction field returns 500 text/plain (docs/FINDINGS.md#d7)")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="D7: malformed extraction field returns 500 text/plain (docs/FINDINGS.md#d7)")
 def test_create_case_with_malformed_extraction_field_is_a_contract_error(api):
-    before = api.case_count()
+    before = api.case_ids()
     extraction = {"fields": {"receipt_date": "2026-01-01", "reporter_type": None, "patient_age": None, "events": []}}
     resp = api.request("POST", "/cases", json={"extraction": extraction})
     assert_contract(resp, "/cases", "post", 422)
-    assert api.case_count() == before
+    assert api.case_ids() == before, "a rejected request created a case"

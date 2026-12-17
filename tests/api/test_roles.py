@@ -35,7 +35,7 @@ def test_reader_can_read_a_case(api):
 
 
 def test_reader_cannot_extract_create_or_seed(api, documents_dir):
-    before = api.case_count()
+    before = api.case_ids()
     text = (documents_dir / "doc-01.txt").read_text(encoding="utf-8")
     extraction = api.extract(text).json()
 
@@ -45,7 +45,7 @@ def test_reader_cannot_extract_create_or_seed(api, documents_dir):
     assert_contract(api.request("POST", "/test-api/seed", role="reader",
                                 json={"receipt_date": "2026-03-01", "reporter_type": 1}),
                     "/test-api/seed", "post", 403)
-    assert api.case_count() == before
+    assert api.case_ids() == before, "a rejected request created a case"
 
 
 def test_reviewer_can_edit_a_case(api):
@@ -54,7 +54,7 @@ def test_reviewer_can_edit_a_case(api):
     assert saved["patient_age"] == 42
 
 
-@pytest.mark.xfail(strict=True, reason="D2: Reader can PATCH cases; contract says reviewer only (docs/FINDINGS.md#d2)")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="D2: Reader can PATCH cases; contract says reviewer only (docs/FINDINGS.md#d2)")
 def test_reader_cannot_edit_a_case_and_data_is_unchanged(api):
     case = api.seed(events=[event(unique("Nausea"))])
     resp = api.patch(case["case_id"], {"patient_age": 99}, role="reader")

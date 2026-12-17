@@ -33,12 +33,12 @@
       "score": 1.0
     },
     "events.serious": {
-      "correct": 19,
+      "correct": 18,
       "wrong": 0,
-      "missing": 0,
+      "missing": 1,
       "extra": 0,
       "absent": 0,
-      "score": 1.0
+      "score": 0.9473684210526315
     },
     "events.onset_date": {
       "correct": 17,
@@ -50,12 +50,12 @@
     }
   },
   "pooled": {
-    "correct": 83,
+    "correct": 82,
     "wrong": 3,
-    "missing": 0,
+    "missing": 1,
     "extra": 0,
     "absent": 1,
-    "score": 0.9651162790697675
+    "score": 0.9534883720930233
   },
   "high_confidence_errors": [
     {
@@ -85,5 +85,31 @@
       "confidence": "High",
       "outcome": "wrong"
     }
+  ],
+  "deviations": [
+    [
+      "doc-05.txt",
+      "events.onset_date",
+      "Hepatic enzyme increased",
+      "wrong"
+    ],
+    [
+      "doc-07.txt",
+      "events.serious",
+      "Fall with hip fracture",
+      "missing"
+    ],
+    [
+      "doc-08.txt",
+      "events.onset_date",
+      "Muscle pain",
+      "wrong"
+    ],
+    [
+      "doc-09.txt",
+      "patient_age",
+      null,
+      "wrong"
+    ]
   ]
 }

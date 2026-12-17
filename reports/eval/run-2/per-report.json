@@ -3,6 +3,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-03-14",
         "actual": "2026-03-14",
@@ -12,6 +13,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 1,
         "actual": 1,
@@ -21,6 +23,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 54,
         "actual": 54,
@@ -30,6 +33,7 @@
       },
       {
         "field": "events.term",
+        "term": "Severe headache",
         "where": "label[0] <-> output[1] 'Severe headache'",
         "expected": "Severe headache",
         "actual": "Severe headache",
@@ -39,6 +43,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Severe headache",
         "where": "label[0] <-> output[1] 'Severe headache'",
         "expected": false,
         "actual": false,
@@ -48,6 +53,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Severe headache",
         "where": "label[0] <-> output[1] 'Severe headache'",
         "expected": "2026-03-10",
         "actual": "2026-03-10",
@@ -57,6 +63,7 @@
       },
       {
         "field": "events.term",
+        "term": "Blurred vision",
         "where": "label[1] <-> output[0] 'Blurred vision'",
         "expected": "Blurred vision",
         "actual": "Blurred vision",
@@ -66,6 +73,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Blurred vision",
         "where": "label[1] <-> output[0] 'Blurred vision'",
         "expected": false,
         "actual": false,
@@ -75,6 +83,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Blurred vision",
         "where": "label[1] <-> output[0] 'Blurred vision'",
         "expected": "2026-03-11",
         "actual": "2026-03-11",
@@ -132,6 +141,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-02-02",
         "actual": "2026-02-02",
@@ -141,6 +151,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 2,
         "actual": 2,
@@ -150,6 +161,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 67,
         "actual": 67,
@@ -159,6 +171,7 @@
       },
       {
         "field": "events.term",
+        "term": "Nausea",
         "where": "label[0] <-> output[1] 'Nausea'",
         "expected": "Nausea",
         "actual": "Nausea",
@@ -168,6 +181,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Nausea",
         "where": "label[0] <-> output[1] 'Nausea'",
         "expected": false,
         "actual": false,
@@ -177,6 +191,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Nausea",
         "where": "label[0] <-> output[1] 'Nausea'",
         "expected": "2026-01-28",
         "actual": "2026-01-28",
@@ -186,6 +201,7 @@
       },
       {
         "field": "events.term",
+        "term": "Dizziness",
         "where": "label[1] <-> output[0] 'Dizziness'",
         "expected": "Dizziness",
         "actual": "Dizziness",
@@ -195,6 +211,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Dizziness",
         "where": "label[1] <-> output[0] 'Dizziness'",
         "expected": false,
         "actual": false,
@@ -204,6 +221,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Dizziness",
         "where": "label[1] <-> output[0] 'Dizziness'",
         "expected": "2026-01-29",
         "actual": "2026-01-29",
@@ -261,6 +279,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-04-22",
         "actual": "2026-04-22",
@@ -270,6 +289,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 3,
         "actual": 3,
@@ -279,6 +299,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 71,
         "actual": 71,
@@ -288,6 +309,7 @@
       },
       {
         "field": "events.term",
+        "term": "Shortness of breath",
         "where": "label[0] <-> output[1] 'Shortness of breath'",
         "expected": "Shortness of breath",
         "actual": "Shortness of breath",
@@ -297,6 +319,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Shortness of breath",
         "where": "label[0] <-> output[1] 'Shortness of breath'",
         "expected": true,
         "actual": true,
@@ -306,6 +329,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Shortness of breath",
         "where": "label[0] <-> output[1] 'Shortness of breath'",
         "expected": "2026-04-18",
         "actual": "2026-04-18",
@@ -315,6 +339,7 @@
       },
       {
         "field": "events.term",
+        "term": "Ankle swelling",
         "where": "label[1] <-> output[0] 'Ankle swelling'",
         "expected": "Ankle swelling",
         "actual": "Ankle swelling",
@@ -324,6 +349,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Ankle swelling",
         "where": "label[1] <-> output[0] 'Ankle swelling'",
         "expected": false,
         "actual": false,
@@ -333,6 +359,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Ankle swelling",
         "where": "label[1] <-> output[0] 'Ankle swelling'",
         "expected": "2026-04-15",
         "actual": "2026-04-15",
@@ -390,6 +417,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-05-06",
         "actual": "2026-05-06",
@@ -399,6 +427,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 5,
         "actual": 5,
@@ -408,6 +437,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": null,
         "actual": null,
@@ -417,6 +447,7 @@
       },
       {
         "field": "events.term",
+        "term": "Itchy rash on both arms",
         "where": "label[0] <-> output[0] 'Itchy rash on both arms'",
         "expected": "Itchy rash on both arms",
         "actual": "Itchy rash on both arms",
@@ -426,6 +457,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Itchy rash on both arms",
         "where": "label[0] <-> output[0] 'Itchy rash on both arms'",
         "expected": false,
         "actual": false,
@@ -435,6 +467,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Itchy rash on both arms",
         "where": "label[0] <-> output[0] 'Itchy rash on both arms'",
         "expected": "2026-05-02",
         "actual": "2026-05-02",
@@ -492,6 +525,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-03-18",
         "actual": "2026-03-18",
@@ -501,6 +535,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 1,
         "actual": 1,
@@ -510,6 +545,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 45,
         "actual": 45,
@@ -519,6 +555,7 @@
       },
       {
         "field": "events.term",
+        "term": "Hepatic enzyme increased",
         "where": "label[0] <-> output[0] 'Hepatic enzyme increased'",
         "expected": "Hepatic enzyme increased",
         "actual": "Hepatic enzyme increased",
@@ -528,6 +565,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Hepatic enzyme increased",
         "where": "label[0] <-> output[0] 'Hepatic enzyme increased'",
         "expected": true,
         "actual": true,
@@ -537,6 +575,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Hepatic enzyme increased",
         "where": "label[0] <-> output[0] 'Hepatic enzyme increased'",
         "expected": "2026-02-03",
         "actual": "2026-03-02",
@@ -546,6 +585,7 @@
       },
       {
         "field": "events.term",
+        "term": "Fatigue",
         "where": "label[1] <-> output[1] 'Fatigue'",
         "expected": "Fatigue",
         "actual": "Fatigue",
@@ -555,6 +595,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Fatigue",
         "where": "label[1] <-> output[1] 'Fatigue'",
         "expected": false,
         "actual": false,
@@ -564,6 +605,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Fatigue",
         "where": "label[1] <-> output[1] 'Fatigue'",
         "expected": "2026-02-15",
         "actual": "2026-02-15",
@@ -621,6 +663,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-06-01",
         "actual": "2026-06-01",
@@ -630,6 +673,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 4,
         "actual": 4,
@@ -639,6 +683,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 38,
         "actual": 38,
@@ -648,6 +693,7 @@
       },
       {
         "field": "events.term",
+        "term": "Severe allergic reaction (anaphylaxis)",
         "where": "label[0] <-> output[0] 'Severe allergic reaction (anaphylaxis)'",
         "expected": "Severe allergic reaction (anaphylaxis)",
         "actual": "Severe allergic reaction (anaphylaxis)",
@@ -657,6 +703,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Severe allergic reaction (anaphylaxis)",
         "where": "label[0] <-> output[0] 'Severe allergic reaction (anaphylaxis)'",
         "expected": true,
         "actual": true,
@@ -666,6 +713,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Severe allergic reaction (anaphylaxis)",
         "where": "label[0] <-> output[0] 'Severe allergic reaction (anaphylaxis)'",
         "expected": "2026-01-20",
         "actual": "2026-01-20",
@@ -723,6 +771,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-04-15",
         "actual": "2026-04-15",
@@ -732,6 +781,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 1,
         "actual": 1,
@@ -741,6 +791,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 80,
         "actual": 80,
@@ -750,7 +801,8 @@
       },
       {
         "field": "events.term",
-        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
+        "term": "Fall with hip fracture",
+        "where": "label[0] <-> output[1] 'Fall with hip fracture'",
         "expected": "Fall with hip fracture",
         "actual": "Fall with hip fracture",
         "confidence": "High",
@@ -759,16 +811,18 @@
       },
       {
         "field": "events.serious",
-        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
+        "term": "Fall with hip fracture",
+        "where": "label[0] <-> output[1] 'Fall with hip fracture'",
         "expected": true,
-        "actual": true,
+        "actual": null,
         "confidence": "Low",
-        "outcome": "correct",
+        "outcome": "missing",
         "report": "doc-07.txt"
       },
       {
         "field": "events.onset_date",
-        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
+        "term": "Fall with hip fracture",
+        "where": "label[0] <-> output[1] 'Fall with hip fracture'",
         "expected": "2026-04-10",
         "actual": "2026-04-10",
         "confidence": "High",
@@ -777,7 +831,8 @@
       },
       {
         "field": "events.term",
-        "where": "label[1] <-> output[1] 'Confusion'",
+        "term": "Confusion",
+        "where": "label[1] <-> output[0] 'Confusion'",
         "expected": "Confusion",
         "actual": "Confusion",
         "confidence": "High",
@@ -786,7 +841,8 @@
       },
       {
         "field": "events.serious",
-        "where": "label[1] <-> output[1] 'Confusion'",
+        "term": "Confusion",
+        "where": "label[1] <-> output[0] 'Confusion'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -795,7 +851,8 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[1] <-> output[1] 'Confusion'",
+        "term": "Confusion",
+        "where": "label[1] <-> output[0] 'Confusion'",
         "expected": "2026-04-09",
         "actual": "2026-04-09",
         "confidence": "High",
@@ -833,9 +890,9 @@
         "absent": 0
       },
       "events.serious": {
-        "correct": 2,
+        "correct": 1,
         "wrong": 0,
-        "missing": 0,
+        "missing": 1,
         "extra": 0,
         "absent": 0
       },
@@ -852,6 +909,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-06-25",
         "actual": "2026-06-25",
@@ -861,6 +919,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 2,
         "actual": 2,
@@ -870,6 +929,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 59,
         "actual": 59,
@@ -879,6 +939,7 @@
       },
       {
         "field": "events.term",
+        "term": "Muscle pain",
         "where": "label[0] <-> output[0] 'Muscle pain'",
         "expected": "Muscle pain",
         "actual": "Muscle pain",
@@ -888,6 +949,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Muscle pain",
         "where": "label[0] <-> output[0] 'Muscle pain'",
         "expected": false,
         "actual": false,
@@ -897,6 +959,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Muscle pain",
         "where": "label[0] <-> output[0] 'Muscle pain'",
         "expected": "2026-06-05",
         "actual": "2026-05-06",
@@ -906,6 +969,7 @@
       },
       {
         "field": "events.term",
+        "term": "Dark urine",
         "where": "label[1] <-> output[1] 'Dark urine'",
         "expected": "Dark urine",
         "actual": "Dark urine",
@@ -915,6 +979,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Dark urine",
         "where": "label[1] <-> output[1] 'Dark urine'",
         "expected": true,
         "actual": true,
@@ -924,6 +989,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Dark urine",
         "where": "label[1] <-> output[1] 'Dark urine'",
         "expected": "2026-06-20",
         "actual": "2026-06-20",
@@ -981,6 +1047,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-07-08",
         "actual": "2026-07-08",
@@ -990,6 +1057,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 3,
         "actual": 3,
@@ -999,6 +1067,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 0,
         "actual": 8,
@@ -1008,6 +1077,7 @@
       },
       {
         "field": "events.term",
+        "term": "High fever",
         "where": "label[0] <-> output[0] 'High fever'",
         "expected": "High fever",
         "actual": "High fever",
@@ -1017,6 +1087,7 @@
       },
       {
         "field": "events.serious",
+        "term": "High fever",
         "where": "label[0] <-> output[0] 'High fever'",
         "expected": false,
         "actual": false,
@@ -1026,6 +1097,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "High fever",
         "where": "label[0] <-> output[0] 'High fever'",
         "expected": "2026-07-01",
         "actual": "2026-07-01",
@@ -1035,6 +1107,7 @@
       },
       {
         "field": "events.term",
+        "term": "Febrile convulsion",
         "where": "label[1] <-> output[1] 'Febrile convulsion'",
         "expected": "Febrile convulsion",
         "actual": "Febrile convulsion",
@@ -1044,6 +1117,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Febrile convulsion",
         "where": "label[1] <-> output[1] 'Febrile convulsion'",
         "expected": true,
         "actual": true,
@@ -1053,6 +1127,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Febrile convulsion",
         "where": "label[1] <-> output[1] 'Febrile convulsion'",
         "expected": "2026-07-02",
         "actual": "2026-07-02",
@@ -1110,6 +1185,7 @@
     "values": [
       {
         "field": "receipt_date",
+        "term": null,
         "where": "receipt_date",
         "expected": "2026-03-03",
         "actual": "2026-03-03",
@@ -1119,6 +1195,7 @@
       },
       {
         "field": "reporter_type",
+        "term": null,
         "where": "reporter_type",
         "expected": 1,
         "actual": 1,
@@ -1128,6 +1205,7 @@
       },
       {
         "field": "patient_age",
+        "term": null,
         "where": "patient_age",
         "expected": 62,
         "actual": 62,
@@ -1137,6 +1215,7 @@
       },
       {
         "field": "events.term",
+        "term": "Rash (maculopapular) on arms & legs",
         "where": "label[0] <-> output[2] 'Rash (maculopapular) on arms & legs'",
         "expected": "Rash (maculopapular) on arms & legs",
         "actual": "Rash (maculopapular) on arms & legs",
@@ -1146,6 +1225,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Rash (maculopapular) on arms & legs",
         "where": "label[0] <-> output[2] 'Rash (maculopapular) on arms & legs'",
         "expected": false,
         "actual": false,
@@ -1155,6 +1235,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Rash (maculopapular) on arms & legs",
         "where": "label[0] <-> output[2] 'Rash (maculopapular) on arms & legs'",
         "expected": "2026-03-01",
         "actual": "2026-03-01",
@@ -1164,6 +1245,7 @@
       },
       {
         "field": "events.term",
+        "term": "Fever",
         "where": "label[1] <-> output[1] 'Fever'",
         "expected": "Fever",
         "actual": "Fever",
@@ -1173,6 +1255,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Fever",
         "where": "label[1] <-> output[1] 'Fever'",
         "expected": false,
         "actual": false,
@@ -1182,6 +1265,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Fever",
         "where": "label[1] <-> output[1] 'Fever'",
         "expected": "2026-03-01",
         "actual": "2026-03-01",
@@ -1191,6 +1275,7 @@
       },
       {
         "field": "events.term",
+        "term": "Low blood pressure",
         "where": "label[2] <-> output[0] 'Low blood pressure'",
         "expected": "Low blood pressure",
         "actual": "Low blood pressure",
@@ -1200,6 +1285,7 @@
       },
       {
         "field": "events.serious",
+        "term": "Low blood pressure",
         "where": "label[2] <-> output[0] 'Low blood pressure'",
         "expected": true,
         "actual": true,
@@ -1209,6 +1295,7 @@
       },
       {
         "field": "events.onset_date",
+        "term": "Low blood pressure",
         "where": "label[2] <-> output[0] 'Low blood pressure'",
         "expected": "2026-03-02",
         "actual": "2026-03-02",

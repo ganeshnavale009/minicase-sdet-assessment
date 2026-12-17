@@ -42,7 +42,7 @@ def test_patient_age_inside_range_is_accepted(api, age):
     assert api.get_case(case["case_id"])["patient_age"] == age
 
 
-@pytest.mark.xfail(strict=True, reason="D4: patient_age 120 is rejected; catalog says 0 to 120 inclusive (docs/FINDINGS.md#d4)")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="D4: patient_age 120 is rejected; catalog says 0 to 120 inclusive (docs/FINDINGS.md#d4)")
 def test_patient_age_120_upper_boundary_is_accepted(api):
     case = api.seed()
     resp = api.patch(case["case_id"], {"patient_age": 120})
@@ -126,15 +126,15 @@ def test_create_draft_with_undetermined_required_values_is_accepted(api):
     assert (done.json()["receipt_date"], done.json()["reporter_type"]) == ("2026-03-01", 2)
 
 
-@pytest.mark.xfail(strict=True, reason="D5: POST /cases stores invalid supplied values (docs/FINDINGS.md#d5)")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="D5: POST /cases stores invalid supplied values (docs/FINDINGS.md#d5)")
 @pytest.mark.parametrize("bad", [
     {"age": 121},
     {"receipt": "2099-01-01"},
     {"reporter": 99},
 ], ids=["age-121", "future-receipt", "unknown-reporter"])
 def test_create_with_invalid_supplied_value_returns_422_and_creates_no_case(api, bad):
-    before = api.case_count()
+    before = api.case_ids()
     resp = api.request("POST", "/cases", json={"extraction": _extraction(
         receipt=bad.get("receipt", "2026-03-01"), reporter=bad.get("reporter", 1), age=bad.get("age", 40))})
     assert_contract(resp, "/cases", "post", 422)
-    assert api.case_count() == before
+    assert api.case_ids() == before, "a rejected request created a case"

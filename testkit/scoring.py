@@ -82,8 +82,8 @@ def score_document(label: dict, extraction: dict) -> dict:
     fields = (extraction or {}).get("fields") or {}
     rows = []
 
-    def add(field, expected, actual, confidence, where):
-        rows.append({"field": field, "where": where, "expected": expected, "actual": actual,
+    def add(field, expected, actual, confidence, where, term=None):
+        rows.append({"field": field, "term": term, "where": where, "expected": expected, "actual": actual,
                      "confidence": confidence, "outcome": outcome(expected, actual)})
 
     for name in SCALARS:
@@ -92,18 +92,20 @@ def score_document(label: dict, extraction: dict) -> dict:
     label_events = label.get("events") or []
     pred_events = [_pred_event(e) for e in (fields.get("events") or [])]
     pairs, lonely_l, lonely_p = pair_events(label_events, pred_events)
-    empty = {f: None for f in EVENT_FIELDS} | {"confidence": {f: None for f in EVENT_FIELDS}}
     for i, j in pairs:
+        term = label_events[i].get("term")
         for f in EVENT_FIELDS:
             add(f"events.{f}", label_events[i].get(f), pred_events[j][f], pred_events[j]["confidence"][f],
-                f"label[{i}] <-> output[{j}] {label_events[i].get('term')!r}")
+                f"label[{i}] <-> output[{j}] {term!r}", term)
     for i in lonely_l:
+        term = label_events[i].get("term")
         for f in EVENT_FIELDS:
-            add(f"events.{f}", label_events[i].get(f), None, None, f"label[{i}] unmatched {label_events[i].get('term')!r}")
+            add(f"events.{f}", label_events[i].get(f), None, None, f"label[{i}] unmatched {term!r}", term)
     for j in lonely_p:
+        term = pred_events[j]["term"]
         for f in EVENT_FIELDS:
             add(f"events.{f}", None, pred_events[j][f], pred_events[j]["confidence"][f],
-                f"output[{j}] unmatched {pred_events[j]['term']!r}")
+                f"output[{j}] unmatched {term!r}", term)
 
     return {"values": rows, "counts": count(rows)}
 

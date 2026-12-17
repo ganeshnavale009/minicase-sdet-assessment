@@ -51,11 +51,11 @@ CI produces a fresh set for every build in the `minicase-evidence-N` artifact (`
 | reporter_type | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
 | patient_age | 0.8889 | 0.8889 | 0.8889 | 0.8889 (1 both-absent pair excluded: doc-04) |
 | events.term | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
-| events.serious | 0.8947 | 1.0000 | 1.0000 | 0.8947 – 1.0000 |
+| events.serious | 0.8947 | 0.9474 | 1.0000 | 0.8947 – 1.0000 |
 | events.onset_date | 0.8947 | 0.8947 | 0.8947 | 0.8947 |
-| **pooled** | **0.9419** | **0.9651** | **0.9651** | **0.9419 – 0.9651** |
+| **pooled** | **0.9419** | **0.9535** | **0.9651** | **0.9419 – 0.9651** |
 
-Pooled correct / wrong / missing / extra / both absent: run-1 81/3/2/0/1, run-2 83/3/0/0/1, run-3 83/3/0/0/1.
+Pooled correct / wrong / missing / extra / both absent: run-1 81/3/2/0/1, run-2 82/3/1/0/1, run-3 83/3/0/0/1.
 Numbers are copied from `reports/eval/summary.md`. CI runs will show their own values within the same bound.
 
 ### Wrong or extra non-null predictions marked High (identical in all three runs)
@@ -72,22 +72,28 @@ hip fracture": `true` (correct) or `null` (missing, Low confidence) at random (E
 
 ## What varies, and the CI gate
 
-Only two values changed outcome across 30 extra runs: the two random `serious` values above, each
-correct or missing. Pooled correct over 30 runs: 81 (3 runs), 82 (23), 83 (4). wrong + extra was 3 in
-every run. That matches the code: `random.choice([True, None])` and `random.shuffle` are the only
-random parts.
+Across a separate 30-run check, only two values ever changed outcome: the two random `serious`
+values above, each correct or missing. Pooled correct over those 30 runs was 81 (7 runs), 82 (16)
+and 83 (7). wrong + extra was 3 in every run. That matches the code: `random.choice([True, None])`
+and `random.shuffle` are the only random parts.
 
-Exact assertions on extractor output would be flaky. The CI gate therefore uses:
+Exact assertions on the whole extractor output would be flaky (order, the two random values). The CI gate therefore uses:
 
 1. **Deterministic scorer and gate tests** (`tests/eval/`). These cover pairing, duplicates, typed
-   comparison, N/A, pooled totals, the High list, the gate arithmetic, and exit code 2 when the evaluator breaks.
-2. **A stable bound on every one of the 3 live runs.** These limits come from the known randomness, not from guesses:
-   - pooled correct >= 81 of 86 (score >= 0.9419), the worst case when both random values are missing;
-   - wrong + extra <= 3: randomness can only produce missing values, so any new wrong or extra value fails;
-   - High-confidence wrong or extra values <= 3.
+   comparison, N/A, pooled totals, the High list, the gate rules, and exit code 2 when the evaluator breaks.
+2. **An exact allowlist on every one of the 3 live runs.** Every value that is not correct (and not
+   both-absent) must be one of 5 known deviations: the 3 deterministic High errors below, or a
+   *missing* `serious` for doc-03 "Shortness of breath" or doc-07 "Fall with hip fracture". Any
+   other wrong, missing or extra value fails the gate, whatever the totals.
+   `test_gate_fails_when_a_correct_value_turns_missing_even_with_good_totals` covers the case where
+   the totals alone would hide a regression.
+3. **Count bounds derived from the known randomness**, as a second check that is easy to read:
+   pooled correct >= 81 of 86 (score >= 0.9419, the worst case when both random values are missing),
+   wrong + extra <= 3, and High-confidence wrong or extra values <= 3.
 
-   If the extractor changes so that any deterministic value regresses, or a new confident error
-   appears, the gate fails. The run cannot pass by luck, because every observed run sits inside the bound.
+   The allowlist cannot fail because of the supplied extractor's randomness: the only random values
+   are listed, and only with the outcome they can actually take. A change that makes any other value
+   worse fails every time.
 
 ## Proposed release threshold and trade-off
 

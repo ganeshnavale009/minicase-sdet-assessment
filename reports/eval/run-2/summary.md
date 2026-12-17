@@ -6,9 +6,9 @@
 | reporter_type | 10 | 0 | 0 | 0 | 0 | 1.0000 |
 | patient_age | 8 | 1 | 0 | 0 | 1 | 0.8889 |
 | events.term | 19 | 0 | 0 | 0 | 0 | 1.0000 |
-| events.serious | 19 | 0 | 0 | 0 | 0 | 1.0000 |
+| events.serious | 18 | 0 | 1 | 0 | 0 | 0.9474 |
 | events.onset_date | 17 | 2 | 0 | 0 | 0 | 0.8947 |
-| **pooled** | 83 | 3 | 0 | 0 | 1 | 0.9651 |
+| **pooled** | 82 | 3 | 1 | 0 | 1 | 0.9535 |
 
 ## Wrong or extra non-null predictions marked High
 
