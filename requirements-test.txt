@@ -1,0 +1,8 @@
+# Test-side dependencies, pinned to the versions verified locally and in CI.
+-r app/requirements.txt
+pytest==9.2.0
+pytest-playwright==0.10.0
+playwright==1.66.0
+requests==2.34.2
+PyYAML==6.0.5
+openapi-schema-validator==0.9.0

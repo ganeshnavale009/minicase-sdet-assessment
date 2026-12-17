@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 test-results/
 playwright-report/
+# Output of each local run (CI publishes its own copy as an artifact)
+reports/run/
