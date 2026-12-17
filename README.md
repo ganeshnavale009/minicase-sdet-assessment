@@ -117,8 +117,13 @@ validated as YAML, and its protected-input step was run locally. It runs for the
 - **AI use:** I used Kiro (an AI coding assistant) to read the starter, propose the plan, and write
   the tests, harness, eval scorer, CI workflow and these documents under my direction. I reviewed
   each step and the evidence it produced.
-- **Independent check:** _TO FILL BEFORE SUBMISSION_ (Ganesh: describe one check you did yourself,
-  for example reproducing D1 by hand in the browser on the `baseline` tag).
+- **Independent check:** I reproduced D1 by hand in the browser, separately from the automated tests.
+  I ran two copies side by side, each with a fresh database: the unmodified starter (tag `baseline`)
+  and the fixed `main`. In each copy I created a case from `documents/doc-01.txt` through the page,
+  deleted the first event, edited the remaining event's Reported Term and ticked Serious, then saved
+  and refreshed. On the baseline, the edited event values were lost after saving and refreshing. On
+  the fixed version, the edited term and the Serious checkbox persisted. This check covered the page
+  only; I did not separately inspect the API responses by hand.
 
 ---
 
