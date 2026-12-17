@@ -1,4 +1,4 @@
-﻿diff --git a/app/minicase/cases.py b/app/minicase/cases.py
+diff --git a/app/minicase/cases.py b/app/minicase/cases.py
 index f3cf14f..905bcf8 100644
 --- a/app/minicase/cases.py
 +++ b/app/minicase/cases.py
