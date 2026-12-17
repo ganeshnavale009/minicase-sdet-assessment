@@ -120,7 +120,8 @@ No part of the submission is verified only locally.
 
 ### Time and AI use
 
-- **Approximate active time:** _TO CONFIRM BEFORE SUBMISSION_ (Ganesh).
+- **Approximate active time:** about 1.5 hours, including requirement review, AI-assisted
+  implementation guidance, manual defect reproduction, fix verification, and GitHub Actions validation.
 - **AI use:** I used Kiro (an AI coding assistant) to read the starter, propose the plan, and write
   the tests, harness, eval scorer, CI workflow and these documents under my direction. I reviewed
   each step and the evidence it produced.
