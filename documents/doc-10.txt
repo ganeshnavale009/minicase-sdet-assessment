@@ -1,0 +1,10 @@
+MEDWATCH-STYLE REPORT
+Country: United States
+Date received: March 3, 2026
+Reporter type: Physician
+Patient age: 62
+
+Adverse events
+- Rash (maculopapular) on arms & legs; serious: no; onset March 1, 2026
+- Fever; serious: no; onset March 1, 2026
+- Low blood pressure; serious: yes; onset March 2, 2026

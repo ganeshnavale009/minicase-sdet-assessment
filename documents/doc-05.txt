@@ -1,0 +1,12 @@
+DECLARATION D'EFFET INDESIRABLE / ADVERSE EFFECT DECLARATION
+Country: France
+Date of receipt: 18/03/2026
+Reporter type: Physician
+Patient age: 45
+
+Clinical summary: routine blood tests showed raised liver values. The product
+was stopped and the values returned to normal within one month.
+
+Adverse events
+1. Hepatic enzyme increased — Serious: Yes — Onset: 03/02/2026
+2. Fatigue — Serious: No — Onset: 15/02/2026

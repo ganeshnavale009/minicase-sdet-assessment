@@ -1,0 +1,12 @@
+Patient Self-Report (web form)
+Country: Canada
+Date of receipt: 2026-05-06
+Source: Patient
+Age: in her sixties
+
+Describe what happened:
+I noticed an itchy rash a few days after I started the cream. It went away
+after one week without treatment.
+
+Events
+- Itchy rash on both arms | Serious: No | Onset: 2026-05-02

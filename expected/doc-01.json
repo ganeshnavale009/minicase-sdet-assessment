@@ -1,0 +1,18 @@
+{
+  "document": "doc-01.txt",
+  "receipt_date": "2026-03-14",
+  "reporter_type": 1,
+  "patient_age": 54,
+  "events": [
+    {
+      "term": "Severe headache",
+      "serious": false,
+      "onset_date": "2026-03-10"
+    },
+    {
+      "term": "Blurred vision",
+      "serious": false,
+      "onset_date": "2026-03-11"
+    }
+  ]
+}

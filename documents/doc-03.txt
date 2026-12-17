@@ -1,0 +1,15 @@
+From: hospital ward 4B
+Subject: Adverse event report
+Country: United States
+Date received: 04/22/2026
+
+Hello,
+
+I am a nurse on the cardiology ward. I am reporting about a 71-year-old patient
+who was started on the product two weeks ago. Details are below.
+
+Reactions:
+- Shortness of breath; patient was hospitalised; started 04/18/2026
+- Ankle swelling; serious: no; started 04/15/2026
+
+Kind regards

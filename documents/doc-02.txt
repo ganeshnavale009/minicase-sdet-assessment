@@ -1,0 +1,12 @@
+Adverse Reaction Notification
+Country: Ireland
+Received: 2 February 2026
+Reported by: Pharmacist
+Age: 67 years
+
+The patient started the new tablets in late January and called the pharmacy
+twice about the symptoms below. Both symptoms stopped after the dose was reduced.
+
+Events:
+- Nausea; serious: no; started 28 January 2026
+- Dizziness; serious: no; started 29 January 2026

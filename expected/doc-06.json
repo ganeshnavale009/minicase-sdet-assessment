@@ -1,0 +1,13 @@
+{
+  "document": "doc-06.txt",
+  "receipt_date": "2026-06-01",
+  "reporter_type": 4,
+  "patient_age": 38,
+  "events": [
+    {
+      "term": "Severe allergic reaction (anaphylaxis)",
+      "serious": true,
+      "onset_date": "2026-01-20"
+    }
+  ]
+}

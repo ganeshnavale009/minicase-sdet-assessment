@@ -1,0 +1,18 @@
+{
+  "document": "doc-02.txt",
+  "receipt_date": "2026-02-02",
+  "reporter_type": 2,
+  "patient_age": 67,
+  "events": [
+    {
+      "term": "Nausea",
+      "serious": false,
+      "onset_date": "2026-01-28"
+    },
+    {
+      "term": "Dizziness",
+      "serious": false,
+      "onset_date": "2026-01-29"
+    }
+  ]
+}

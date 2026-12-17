@@ -1,0 +1,23 @@
+{
+  "document": "doc-10.txt",
+  "receipt_date": "2026-03-03",
+  "reporter_type": 1,
+  "patient_age": 62,
+  "events": [
+    {
+      "term": "Rash (maculopapular) on arms & legs",
+      "serious": false,
+      "onset_date": "2026-03-01"
+    },
+    {
+      "term": "Fever",
+      "serious": false,
+      "onset_date": "2026-03-01"
+    },
+    {
+      "term": "Low blood pressure",
+      "serious": true,
+      "onset_date": "2026-03-02"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniCase</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header>
+    <h1>MiniCase</h1>
+    <label>Signed in as
+      <select id="role" data-testid="role-select">
+        <option value="reviewer-token-7f3a">Reviewer</option>
+        <option value="reader-token-2c9d">Reader</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section aria-labelledby="cases-title">
+      <h2 id="cases-title">Cases</h2>
+      <table id="case-list" data-testid="case-list">
+        <thead><tr><th>Case ID</th><th>Receipt Date</th><th>Reporter Type</th><th>Events</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="no-cases" hidden>No cases yet. Create one from a report below.</p>
+
+      <h2>New case from a report</h2>
+      <label for="report-text">Report text</label>
+      <textarea id="report-text" rows="10" placeholder="Paste the text of a safety report"></textarea>
+      <div class="actions">
+        <button id="extract-btn" type="button">Extract</button>
+        <button id="create-btn" type="button" disabled>Create case</button>
+      </div>
+      <div id="extract-result" data-testid="extract-result"></div>
+    </section>
+
+    <section aria-labelledby="editor-title">
+      <h2 id="editor-title">Case Review</h2>
+      <p id="editor-empty">Select a case to review it.</p>
+      <form id="editor" hidden novalidate>
+        <p class="case-id">Case <strong id="case-id" data-testid="case-id"></strong></p>
+
+        <div class="field">
+          <label for="receipt_date">Receipt Date</label>
+          <input id="receipt_date" type="date">
+          <span class="conf" data-for="receipt_date"></span>
+        </div>
+        <div class="field">
+          <label for="reporter_type">Reporter Type</label>
+          <select id="reporter_type"></select>
+          <span class="conf" data-for="reporter_type"></span>
+        </div>
+        <div class="field">
+          <label for="patient_age">Patient Age</label>
+          <input id="patient_age" type="number" min="0">
+          <span class="conf" data-for="patient_age"></span>
+        </div>
+
+        <h3>Events</h3>
+        <table id="events" data-testid="events-table">
+          <thead><tr><th>Reported Term</th><th>Serious</th><th>Onset Date</th><th>Confidence</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="add-event" type="button">Add event</button>
+
+        <div class="actions">
+          <button id="save-btn" type="submit">Save</button>
+        </div>
+        <div id="message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <script src="/web/app.js"></script>
+</body>
+</html>

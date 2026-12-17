@@ -1,0 +1,258 @@
+openapi: 3.0.3
+info:
+  title: MiniCase API
+  version: 1.0.0
+  description: |
+    The contract of the MiniCase API. Every call except /health needs
+    `Authorization: Bearer <token>`. Tokens are listed in README.md.
+    Every error uses the Errors shape.
+servers:
+  - url: http://localhost:8000
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Confidence:
+      type: string
+      nullable: true
+      enum: [High, Low, Reviewed, null]
+    Error:
+      type: object
+      required: [field, message]
+      properties:
+        field: { type: string, nullable: true, example: "events[0].term" }
+        message: { type: string }
+    Errors:
+      type: object
+      required: [errors]
+      properties:
+        errors:
+          type: array
+          items: { $ref: '#/components/schemas/Error' }
+    CodelistEntry:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer }
+        label: { type: string }
+    ExtractedValue:
+      type: object
+      required: [value, confidence]
+      properties:
+        value: { nullable: true, description: "string, integer, boolean or null, by field type" }
+        confidence: { $ref: '#/components/schemas/Confidence' }
+    ExtractedCoded:
+      type: object
+      required: [value, label, confidence]
+      properties:
+        value: { type: integer, nullable: true }
+        label: { type: string, nullable: true }
+        confidence: { $ref: '#/components/schemas/Confidence' }
+    ExtractedEvent:
+      type: object
+      required: [term, serious, onset_date]
+      properties:
+        term: { $ref: '#/components/schemas/ExtractedValue' }
+        serious: { $ref: '#/components/schemas/ExtractedValue' }
+        onset_date: { $ref: '#/components/schemas/ExtractedValue' }
+    Extraction:
+      type: object
+      required: [fields]
+      properties:
+        fields:
+          type: object
+          required: [receipt_date, reporter_type, patient_age, events]
+          properties:
+            receipt_date: { $ref: '#/components/schemas/ExtractedValue' }
+            reporter_type: { $ref: '#/components/schemas/ExtractedCoded' }
+            patient_age: { $ref: '#/components/schemas/ExtractedValue' }
+            events:
+              type: array
+              items: { $ref: '#/components/schemas/ExtractedEvent' }
+    Event:
+      type: object
+      required: [record_id, term, serious, onset_date, confidence]
+      properties:
+        record_id: { type: integer }
+        term: { type: string, nullable: true, maxLength: 255 }
+        serious: { type: boolean, nullable: true }
+        onset_date: { type: string, format: date, nullable: true }
+        confidence:
+          type: object
+          additionalProperties: { $ref: '#/components/schemas/Confidence' }
+    Case:
+      type: object
+      required: [case_id, receipt_date, reporter_type, patient_age, confidence, events, created_at, updated_at]
+      properties:
+        case_id: { type: string, pattern: '^MC-\d{4}$' }
+        receipt_date: { type: string, format: date, nullable: true }
+        reporter_type: { type: integer, nullable: true, description: "ID from codelist reporter_types" }
+        patient_age: { type: integer, nullable: true, minimum: 0, maximum: 120 }
+        confidence:
+          type: object
+          additionalProperties: { $ref: '#/components/schemas/Confidence' }
+        events:
+          type: array
+          items: { $ref: '#/components/schemas/Event' }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    CaseSummary:
+      type: object
+      required: [case_id, receipt_date, reporter_type, event_count]
+      properties:
+        case_id: { type: string }
+        receipt_date: { type: string, format: date, nullable: true }
+        reporter_type: { type: integer, nullable: true }
+        event_count: { type: integer }
+    EventInput:
+      type: object
+      properties:
+        record_id: { type: integer, nullable: true, description: "Leave out or null for a new event" }
+        term: { type: string, maxLength: 255 }
+        serious: { type: boolean }
+        onset_date: { type: string, format: date, nullable: true }
+    CasePatch:
+      type: object
+      description: |
+        Send only the fields to change. `events` lists new and changed rows;
+        rows not listed stay as they are. `deleted_record_ids` removes rows.
+      properties:
+        receipt_date: { type: string, format: date }
+        reporter_type: { type: integer }
+        patient_age: { type: integer, nullable: true, minimum: 0, maximum: 120 }
+        events:
+          type: array
+          items: { $ref: '#/components/schemas/EventInput' }
+        deleted_record_ids:
+          type: array
+          items: { type: integer }
+    SeedCase:
+      type: object
+      properties:
+        receipt_date: { type: string, format: date }
+        reporter_type: { type: integer }
+        patient_age: { type: integer, nullable: true, minimum: 0, maximum: 120 }
+        events:
+          type: array
+          items: { $ref: '#/components/schemas/EventInput' }
+  responses:
+    Unauthorized:
+      description: Missing or invalid token
+      content: { application/json: { schema: { $ref: '#/components/schemas/Errors' } } }
+    Forbidden:
+      description: The token's role cannot do this
+      content: { application/json: { schema: { $ref: '#/components/schemas/Errors' } } }
+    NotFound:
+      description: Not found
+      content: { application/json: { schema: { $ref: '#/components/schemas/Errors' } } }
+    Invalid:
+      description: A catalog rule failed
+      content: { application/json: { schema: { $ref: '#/components/schemas/Errors' } } }
+security:
+  - bearer: []
+paths:
+  /health:
+    get:
+      summary: Returns 200 when the app is ready
+      security: []
+      responses:
+        '200':
+          description: Ready
+          content:
+            application/json:
+              schema: { type: object, properties: { status: { type: string, enum: [ok] } } }
+  /codelists/{name}:
+    get:
+      summary: The IDs and labels of a codelist
+      parameters: [{ name: name, in: path, required: true, schema: { type: string, example: reporter_types } }]
+      responses:
+        '200':
+          description: The codelist
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CodelistEntry' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /extract:
+    post:
+      summary: The AI reads a report and returns each field with a confidence (reviewer only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [text], properties: { text: { type: string } } }
+      responses:
+        '200':
+          description: The extracted fields
+          content: { application/json: { schema: { $ref: '#/components/schemas/Extraction' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /cases:
+    get:
+      summary: All cases
+      responses:
+        '200':
+          description: The cases
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CaseSummary' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      summary: Creates a case from an extraction result (reviewer only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [extraction]
+              properties: { extraction: { $ref: '#/components/schemas/Extraction' } }
+      responses:
+        '201':
+          description: The new case
+          content: { application/json: { schema: { $ref: '#/components/schemas/Case' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /cases/{case_id}:
+    parameters: [{ name: case_id, in: path, required: true, schema: { type: string, example: MC-0001 } }]
+    get:
+      summary: One case
+      responses:
+        '200':
+          description: The case
+          content: { application/json: { schema: { $ref: '#/components/schemas/Case' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      summary: Saves changes to a case (reviewer only)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CasePatch' } } }
+      responses:
+        '200':
+          description: The saved case
+          content: { application/json: { schema: { $ref: '#/components/schemas/Case' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /test-api/seed:
+    post:
+      summary: Test only. Creates a valid case directly from JSON (reviewer only)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/SeedCase' } } }
+      responses:
+        '201':
+          description: The new case
+          content: { application/json: { schema: { $ref: '#/components/schemas/Case' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /test-api/reset:
+    post:
+      summary: Test only. Deletes all cases (reviewer only)
+      responses:
+        '204': { description: All cases deleted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }

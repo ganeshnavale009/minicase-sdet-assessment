@@ -1,0 +1,9 @@
+MINICASE SAFETY REPORT FORM
+Country: United Kingdom
+Receipt date: 2026-03-14
+Reporter type: Physician
+Patient age: 54
+
+Adverse events
+1. Severe headache — Serious: No — Onset: 2026-03-10
+2. Blurred vision — Serious: No — Onset: 2026-03-11

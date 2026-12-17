@@ -1,0 +1,18 @@
+{
+  "document": "doc-07.txt",
+  "receipt_date": "2026-04-15",
+  "reporter_type": 1,
+  "patient_age": 80,
+  "events": [
+    {
+      "term": "Fall with hip fracture",
+      "serious": true,
+      "onset_date": "2026-04-10"
+    },
+    {
+      "term": "Confusion",
+      "serious": false,
+      "onset_date": "2026-04-09"
+    }
+  ]
+}

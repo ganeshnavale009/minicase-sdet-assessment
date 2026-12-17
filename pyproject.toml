@@ -1,0 +1,14 @@
+[project]
+name = "minicase-tests"
+version = "0.1.0"
+description = "Your tests for the MiniCase sandbox"
+requires-python = ">=3.11"
+dependencies = [
+    "pytest>=8",
+    "pytest-playwright>=0.5",
+    "requests>=2.32",
+    "pyyaml>=6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

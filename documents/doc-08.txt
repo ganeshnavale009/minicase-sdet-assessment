@@ -1,0 +1,9 @@
+SEGNALAZIONE DI REAZIONE AVVERSA / ADVERSE REACTION REPORT
+Country: Italy
+Received: 25/06/2026
+Reporter type: Pharmacist
+Patient age: 59
+
+Adverse events
+- Muscle pain | Serious: No | Onset: 05/06/2026
+- Dark urine | Serious: Yes | Onset: 20/06/2026

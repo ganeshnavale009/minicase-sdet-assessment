@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #1b1f23; background: #f6f7f9; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #0f5132; color: #fff; }
+header h1 { margin: 0; font-size: 22px; }
+header select { margin-left: 8px; padding: 4px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; padding: 24px; }
+section { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 16px 20px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+#no-cases + h2, #case-list + p + h2 { margin-top: 28px; }
+h3 { font-size: 16px; margin: 20px 0 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+#case-list tbody tr { cursor: pointer; }
+#case-list tbody tr:hover, #case-list tbody tr.active { background: #e8f3ee; }
+textarea { width: 100%; font: 13px/1.4 ui-monospace, monospace; margin-top: 4px; }
+.actions { display: flex; gap: 8px; margin: 12px 0; }
+button { padding: 6px 14px; border: 1px solid #0f5132; background: #0f5132; color: #fff; border-radius: 4px; cursor: pointer; }
+button[disabled] { opacity: .5; cursor: default; }
+button.link { background: none; color: #b42318; border-color: #b42318; }
+.field { display: grid; grid-template-columns: 140px minmax(0, 1fr) 90px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.field input, .field select, #events input[type=text], #events input[type=date] { padding: 5px; width: 100%; }
+.conf { font-size: 12px; padding: 1px 6px; border-radius: 10px; justify-self: start; }
+.conf.High { background: #d1fadf; } .conf.Low { background: #fee4e2; } .conf.Reviewed { background: #e0e7ff; }
+#message { min-height: 22px; }
+#message.error { color: #b42318; } #message.ok { color: #067647; }
+.extract-summary { font-size: 13px; background: #f6f7f9; padding: 8px; border-radius: 4px; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }

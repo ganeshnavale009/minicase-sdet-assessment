@@ -1,0 +1,12 @@
+PAEDIATRIC SAFETY REPORT
+Country: United Kingdom
+Receipt date: 2026-07-08
+Reporter type: Other Health Professional
+Patient age: 8 months
+
+The health visitor reports a febrile convulsion after the first dose. The child
+was observed in the emergency department and went home the same day.
+
+Adverse events
+1. High fever — Serious: No — Onset: 2026-07-01
+2. Febrile convulsion — Serious: Yes — Onset: 2026-07-02

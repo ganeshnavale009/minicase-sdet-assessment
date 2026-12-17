@@ -1,0 +1,18 @@
+{
+  "document": "doc-03.txt",
+  "receipt_date": "2026-04-22",
+  "reporter_type": 3,
+  "patient_age": 71,
+  "events": [
+    {
+      "term": "Shortness of breath",
+      "serious": true,
+      "onset_date": "2026-04-18"
+    },
+    {
+      "term": "Ankle swelling",
+      "serious": false,
+      "onset_date": "2026-04-15"
+    }
+  ]
+}

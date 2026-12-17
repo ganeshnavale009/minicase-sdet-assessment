@@ -1,0 +1,18 @@
+{
+  "document": "doc-08.txt",
+  "receipt_date": "2026-06-25",
+  "reporter_type": 2,
+  "patient_age": 59,
+  "events": [
+    {
+      "term": "Muscle pain",
+      "serious": false,
+      "onset_date": "2026-06-05"
+    },
+    {
+      "term": "Dark urine",
+      "serious": true,
+      "onset_date": "2026-06-20"
+    }
+  ]
+}

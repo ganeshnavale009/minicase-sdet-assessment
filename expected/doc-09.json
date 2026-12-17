@@ -1,0 +1,18 @@
+{
+  "document": "doc-09.txt",
+  "receipt_date": "2026-07-08",
+  "reporter_type": 3,
+  "patient_age": 0,
+  "events": [
+    {
+      "term": "High fever",
+      "serious": false,
+      "onset_date": "2026-07-01"
+    },
+    {
+      "term": "Febrile convulsion",
+      "serious": true,
+      "onset_date": "2026-07-02"
+    }
+  ]
+}

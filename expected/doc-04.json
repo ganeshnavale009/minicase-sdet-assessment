@@ -1,0 +1,13 @@
+{
+  "document": "doc-04.txt",
+  "receipt_date": "2026-05-06",
+  "reporter_type": 5,
+  "patient_age": null,
+  "events": [
+    {
+      "term": "Itchy rash on both arms",
+      "serious": false,
+      "onset_date": "2026-05-02"
+    }
+  ]
+}

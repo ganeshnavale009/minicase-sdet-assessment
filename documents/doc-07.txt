@@ -1,0 +1,12 @@
+Subject: Report from general practice
+Country: Spain
+Received: 15 April 2026
+Reported by: GP
+Age: 80
+
+The patient fell at home one week after the dose was increased. The family
+also noticed confusion the day before the fall.
+
+Events:
+- Fall with hip fracture; admitted to hospital; from 10 April 2026
+- Confusion; serious: no; from 9 April 2026
