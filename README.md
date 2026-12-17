@@ -99,10 +99,17 @@ running serially, which it does (no parallel workers; see D11).
 | Both-absent pairs and unmatched events in the eval | Rules in [EVAL.md](docs/EVAL.md#matching-and-counting-rules) | `tests/eval/test_scoring.py` |
 | Reporter type in storage is TEXT (label or digits) | Compared with the API as an integer ID | `test_storage.py` |
 
-### Only verified locally
+### Local and CI verification
 
-Every command above was run on Windows 11 with Python 3.12.10. The GitHub Actions workflow was
-validated as YAML, and its protected-input step was run locally. It runs for the first time on push.
+Every command above was run locally on Windows 11 with Python 3.12.10.
+
+GitHub Actions (`ubuntu-latest`, Python 3.12) passed on commit `713746f6543ba3c9c51a80be4e870e3e31a85b10`:
+[run 49999859403](https://github.com/ganeshnavale009/minicase-sdet-assessment/actions/runs/49999859403).
+That run reported 78 tests (71 passed, 0 failed, 0 errors, 7 strict xfailed), the eval gate passed
+(pooled 0.9535, 0.9535, 0.9419), and it produced the `minicase-evidence-1` artifact. Later commits
+only change this README; their runs are listed on the repository's Actions tab.
+
+No part of the submission is verified only locally.
 
 ### Unfinished work and next check
 
@@ -120,10 +127,11 @@ validated as YAML, and its protected-input step was run locally. It runs for the
 - **Independent check:** I reproduced D1 by hand in the browser, separately from the automated tests.
   I ran two copies side by side, each with a fresh database: the unmodified starter (tag `baseline`)
   and the fixed `main`. In each copy I created a case from `documents/doc-01.txt` through the page,
-  deleted the first event, edited the remaining event's Reported Term and ticked Serious, then saved
-  and refreshed. On the baseline, the edited event values were lost after saving and refreshing. On
-  the fixed version, the edited term and the Serious checkbox persisted. This check covered the page
-  only; I did not separately inspect the API responses by hand.
+  deleted the "Blurred vision" event, edited the remaining event's Reported Term, then saved and
+  refreshed. On the baseline I also ticked the Serious checkbox; after saving and refreshing, the
+  edited event values were lost. On the fixed version I unticked the Serious checkbox; after saving
+  and refreshing, the edited term and the Serious checkbox state persisted. This check covered the
+  page only; I did not separately inspect the API responses by hand.
 
 ---
 
