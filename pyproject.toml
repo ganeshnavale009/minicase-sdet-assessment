@@ -16,4 +16,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 # A known-defect test that unexpectedly passes (XPASS) fails the run.
 xfail_strict = true
-addopts = "-ra"
+addopts = "-ra --strict-markers"
+markers = [
+    "browser: drives a real Chromium browser against the running service",
+]
