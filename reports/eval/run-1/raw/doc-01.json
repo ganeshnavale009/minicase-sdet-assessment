@@ -16,20 +16,6 @@
     "events": [
       {
         "term": {
-          "value": "Blurred vision",
-          "confidence": "High"
-        },
-        "serious": {
-          "value": false,
-          "confidence": "High"
-        },
-        "onset_date": {
-          "value": "2026-03-11",
-          "confidence": "High"
-        }
-      },
-      {
-        "term": {
           "value": "Severe headache",
           "confidence": "High"
         },
@@ -39,6 +25,20 @@
         },
         "onset_date": {
           "value": "2026-03-10",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
+          "value": "Blurred vision",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": false,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-03-11",
           "confidence": "High"
         }
       }

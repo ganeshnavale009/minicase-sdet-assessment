@@ -33,12 +33,12 @@
       "score": 1.0
     },
     "events.serious": {
-      "correct": 18,
+      "correct": 17,
       "wrong": 0,
-      "missing": 1,
+      "missing": 2,
       "extra": 0,
       "absent": 0,
-      "score": 0.9473684210526315
+      "score": 0.8947368421052632
     },
     "events.onset_date": {
       "correct": 17,
@@ -50,18 +50,18 @@
     }
   },
   "pooled": {
-    "correct": 82,
+    "correct": 81,
     "wrong": 3,
-    "missing": 1,
+    "missing": 2,
     "extra": 0,
     "absent": 1,
-    "score": 0.9534883720930233
+    "score": 0.9418604651162791
   },
   "high_confidence_errors": [
     {
       "report": "doc-05.txt",
       "field": "events.onset_date",
-      "where": "label[0] <-> output[0] 'Hepatic enzyme increased'",
+      "where": "label[0] <-> output[1] 'Hepatic enzyme increased'",
       "expected": "2026-02-03",
       "actual": "2026-03-02",
       "confidence": "High",
@@ -70,7 +70,7 @@
     {
       "report": "doc-08.txt",
       "field": "events.onset_date",
-      "where": "label[0] <-> output[1] 'Muscle pain'",
+      "where": "label[0] <-> output[0] 'Muscle pain'",
       "expected": "2026-06-05",
       "actual": "2026-05-06",
       "confidence": "High",

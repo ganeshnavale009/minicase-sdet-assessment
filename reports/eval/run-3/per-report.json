@@ -159,7 +159,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[0] <-> output[1] 'Nausea'",
+        "where": "label[0] <-> output[0] 'Nausea'",
         "expected": "Nausea",
         "actual": "Nausea",
         "confidence": "High",
@@ -168,7 +168,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[0] <-> output[1] 'Nausea'",
+        "where": "label[0] <-> output[0] 'Nausea'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -177,7 +177,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[0] <-> output[1] 'Nausea'",
+        "where": "label[0] <-> output[0] 'Nausea'",
         "expected": "2026-01-28",
         "actual": "2026-01-28",
         "confidence": "High",
@@ -186,7 +186,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[1] <-> output[0] 'Dizziness'",
+        "where": "label[1] <-> output[1] 'Dizziness'",
         "expected": "Dizziness",
         "actual": "Dizziness",
         "confidence": "High",
@@ -195,7 +195,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[1] <-> output[0] 'Dizziness'",
+        "where": "label[1] <-> output[1] 'Dizziness'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -204,7 +204,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[1] <-> output[0] 'Dizziness'",
+        "where": "label[1] <-> output[1] 'Dizziness'",
         "expected": "2026-01-29",
         "actual": "2026-01-29",
         "confidence": "High",
@@ -299,9 +299,9 @@
         "field": "events.serious",
         "where": "label[0] <-> output[0] 'Shortness of breath'",
         "expected": true,
-        "actual": null,
+        "actual": true,
         "confidence": "Low",
-        "outcome": "missing",
+        "outcome": "correct",
         "report": "doc-03.txt"
       },
       {
@@ -371,9 +371,9 @@
         "absent": 0
       },
       "events.serious": {
-        "correct": 1,
+        "correct": 2,
         "wrong": 0,
-        "missing": 1,
+        "missing": 0,
         "extra": 0,
         "absent": 0
       },
@@ -750,7 +750,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[0] <-> output[1] 'Fall with hip fracture'",
+        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
         "expected": "Fall with hip fracture",
         "actual": "Fall with hip fracture",
         "confidence": "High",
@@ -759,16 +759,16 @@
       },
       {
         "field": "events.serious",
-        "where": "label[0] <-> output[1] 'Fall with hip fracture'",
+        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
         "expected": true,
-        "actual": null,
+        "actual": true,
         "confidence": "Low",
-        "outcome": "missing",
+        "outcome": "correct",
         "report": "doc-07.txt"
       },
       {
         "field": "events.onset_date",
-        "where": "label[0] <-> output[1] 'Fall with hip fracture'",
+        "where": "label[0] <-> output[0] 'Fall with hip fracture'",
         "expected": "2026-04-10",
         "actual": "2026-04-10",
         "confidence": "High",
@@ -777,7 +777,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[1] <-> output[0] 'Confusion'",
+        "where": "label[1] <-> output[1] 'Confusion'",
         "expected": "Confusion",
         "actual": "Confusion",
         "confidence": "High",
@@ -786,7 +786,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[1] <-> output[0] 'Confusion'",
+        "where": "label[1] <-> output[1] 'Confusion'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -795,7 +795,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[1] <-> output[0] 'Confusion'",
+        "where": "label[1] <-> output[1] 'Confusion'",
         "expected": "2026-04-09",
         "actual": "2026-04-09",
         "confidence": "High",
@@ -833,9 +833,9 @@
         "absent": 0
       },
       "events.serious": {
-        "correct": 1,
+        "correct": 2,
         "wrong": 0,
-        "missing": 1,
+        "missing": 0,
         "extra": 0,
         "absent": 0
       },
@@ -879,7 +879,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[0] <-> output[0] 'Muscle pain'",
+        "where": "label[0] <-> output[1] 'Muscle pain'",
         "expected": "Muscle pain",
         "actual": "Muscle pain",
         "confidence": "High",
@@ -888,7 +888,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[0] <-> output[0] 'Muscle pain'",
+        "where": "label[0] <-> output[1] 'Muscle pain'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -897,7 +897,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[0] <-> output[0] 'Muscle pain'",
+        "where": "label[0] <-> output[1] 'Muscle pain'",
         "expected": "2026-06-05",
         "actual": "2026-05-06",
         "confidence": "High",
@@ -906,7 +906,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[1] <-> output[1] 'Dark urine'",
+        "where": "label[1] <-> output[0] 'Dark urine'",
         "expected": "Dark urine",
         "actual": "Dark urine",
         "confidence": "High",
@@ -915,7 +915,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[1] <-> output[1] 'Dark urine'",
+        "where": "label[1] <-> output[0] 'Dark urine'",
         "expected": true,
         "actual": true,
         "confidence": "High",
@@ -924,7 +924,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[1] <-> output[1] 'Dark urine'",
+        "where": "label[1] <-> output[0] 'Dark urine'",
         "expected": "2026-06-20",
         "actual": "2026-06-20",
         "confidence": "Low",
@@ -1008,7 +1008,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[0] <-> output[1] 'High fever'",
+        "where": "label[0] <-> output[0] 'High fever'",
         "expected": "High fever",
         "actual": "High fever",
         "confidence": "High",
@@ -1017,7 +1017,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[0] <-> output[1] 'High fever'",
+        "where": "label[0] <-> output[0] 'High fever'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -1026,7 +1026,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[0] <-> output[1] 'High fever'",
+        "where": "label[0] <-> output[0] 'High fever'",
         "expected": "2026-07-01",
         "actual": "2026-07-01",
         "confidence": "High",
@@ -1035,7 +1035,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[1] <-> output[0] 'Febrile convulsion'",
+        "where": "label[1] <-> output[1] 'Febrile convulsion'",
         "expected": "Febrile convulsion",
         "actual": "Febrile convulsion",
         "confidence": "High",
@@ -1044,7 +1044,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[1] <-> output[0] 'Febrile convulsion'",
+        "where": "label[1] <-> output[1] 'Febrile convulsion'",
         "expected": true,
         "actual": true,
         "confidence": "High",
@@ -1053,7 +1053,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[1] <-> output[0] 'Febrile convulsion'",
+        "where": "label[1] <-> output[1] 'Febrile convulsion'",
         "expected": "2026-07-02",
         "actual": "2026-07-02",
         "confidence": "High",
@@ -1137,7 +1137,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[0] <-> output[0] 'Rash (maculopapular) on arms & legs'",
+        "where": "label[0] <-> output[1] 'Rash (maculopapular) on arms & legs'",
         "expected": "Rash (maculopapular) on arms & legs",
         "actual": "Rash (maculopapular) on arms & legs",
         "confidence": "High",
@@ -1146,7 +1146,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[0] <-> output[0] 'Rash (maculopapular) on arms & legs'",
+        "where": "label[0] <-> output[1] 'Rash (maculopapular) on arms & legs'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -1155,7 +1155,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[0] <-> output[0] 'Rash (maculopapular) on arms & legs'",
+        "where": "label[0] <-> output[1] 'Rash (maculopapular) on arms & legs'",
         "expected": "2026-03-01",
         "actual": "2026-03-01",
         "confidence": "High",
@@ -1164,7 +1164,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[1] <-> output[1] 'Fever'",
+        "where": "label[1] <-> output[2] 'Fever'",
         "expected": "Fever",
         "actual": "Fever",
         "confidence": "High",
@@ -1173,7 +1173,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[1] <-> output[1] 'Fever'",
+        "where": "label[1] <-> output[2] 'Fever'",
         "expected": false,
         "actual": false,
         "confidence": "High",
@@ -1182,7 +1182,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[1] <-> output[1] 'Fever'",
+        "where": "label[1] <-> output[2] 'Fever'",
         "expected": "2026-03-01",
         "actual": "2026-03-01",
         "confidence": "High",
@@ -1191,7 +1191,7 @@
       },
       {
         "field": "events.term",
-        "where": "label[2] <-> output[2] 'Low blood pressure'",
+        "where": "label[2] <-> output[0] 'Low blood pressure'",
         "expected": "Low blood pressure",
         "actual": "Low blood pressure",
         "confidence": "High",
@@ -1200,7 +1200,7 @@
       },
       {
         "field": "events.serious",
-        "where": "label[2] <-> output[2] 'Low blood pressure'",
+        "where": "label[2] <-> output[0] 'Low blood pressure'",
         "expected": true,
         "actual": true,
         "confidence": "High",
@@ -1209,7 +1209,7 @@
       },
       {
         "field": "events.onset_date",
-        "where": "label[2] <-> output[2] 'Low blood pressure'",
+        "where": "label[2] <-> output[0] 'Low blood pressure'",
         "expected": "2026-03-02",
         "actual": "2026-03-02",
         "confidence": "High",

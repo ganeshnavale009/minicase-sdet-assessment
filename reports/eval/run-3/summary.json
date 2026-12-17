@@ -33,12 +33,12 @@
       "score": 1.0
     },
     "events.serious": {
-      "correct": 17,
+      "correct": 19,
       "wrong": 0,
-      "missing": 2,
+      "missing": 0,
       "extra": 0,
       "absent": 0,
-      "score": 0.8947368421052632
+      "score": 1.0
     },
     "events.onset_date": {
       "correct": 17,
@@ -50,12 +50,12 @@
     }
   },
   "pooled": {
-    "correct": 81,
+    "correct": 83,
     "wrong": 3,
-    "missing": 2,
+    "missing": 0,
     "extra": 0,
     "absent": 1,
-    "score": 0.9418604651162791
+    "score": 0.9651162790697675
   },
   "high_confidence_errors": [
     {
@@ -70,7 +70,7 @@
     {
       "report": "doc-08.txt",
       "field": "events.onset_date",
-      "where": "label[0] <-> output[0] 'Muscle pain'",
+      "where": "label[0] <-> output[1] 'Muscle pain'",
       "expected": "2026-06-05",
       "actual": "2026-05-06",
       "confidence": "High",

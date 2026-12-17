@@ -20,7 +20,7 @@
           "confidence": "High"
         },
         "serious": {
-          "value": null,
+          "value": true,
           "confidence": "Low"
         },
         "onset_date": {

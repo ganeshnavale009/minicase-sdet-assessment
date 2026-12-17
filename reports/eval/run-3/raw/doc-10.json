@@ -16,6 +16,20 @@
     "events": [
       {
         "term": {
+          "value": "Low blood pressure",
+          "confidence": "High"
+        },
+        "serious": {
+          "value": true,
+          "confidence": "High"
+        },
+        "onset_date": {
+          "value": "2026-03-02",
+          "confidence": "High"
+        }
+      },
+      {
+        "term": {
           "value": "Rash (maculopapular) on arms & legs",
           "confidence": "High"
         },
@@ -39,20 +53,6 @@
         },
         "onset_date": {
           "value": "2026-03-01",
-          "confidence": "High"
-        }
-      },
-      {
-        "term": {
-          "value": "Low blood pressure",
-          "confidence": "High"
-        },
-        "serious": {
-          "value": true,
-          "confidence": "High"
-        },
-        "onset_date": {
-          "value": "2026-03-02",
           "confidence": "High"
         }
       }

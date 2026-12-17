@@ -1,5 +1,124 @@
 # MiniCase
 
+## Submission: test suite for MiniCase
+
+| What | Where |
+|---|---|
+| Risk map (4 risks, results, main gap and proposed check) | [docs/RISK_MAP.md](docs/RISK_MAP.md) |
+| Defect evidence (D1: requirement, impact, commits, before/after) | [docs/DEFECT-D1.md](docs/DEFECT-D1.md), [reports/defect/](reports/defect/) |
+| All findings with impact and status | [docs/FINDINGS.md](docs/FINDINGS.md) |
+| Eval method, range, threshold | [docs/EVAL.md](docs/EVAL.md) |
+| Eval summaries: all runs / run 1 / run 2 / run 3 | [all](reports/eval/summary.md) · [run-1](reports/eval/run-1/summary.md) · [run-2](reports/eval/run-2/summary.md) · [run-3](reports/eval/run-3/summary.md) |
+| CI workflow | [.github/workflows/checks.yml](.github/workflows/checks.yml) |
+
+### Prerequisites
+
+- Python 3.12 (verified: 3.12.10 on Windows 11; CI: `ubuntu-latest`, 3.12).
+- About 200 MB for Playwright Chromium. Docker is not needed.
+
+### Setup
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate              # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-test.txt
+python -m playwright install chromium  # Linux CI: --with-deps chromium
+```
+
+### One command
+
+```sh
+python scripts/run_checks.py
+```
+
+It starts an isolated MiniCase (a new SQLite file in a fresh temp directory, a free port, no
+`/test-api/reset`), runs every check against it, stops it, and writes:
+
+| Output | Content |
+|---|---|
+| `reports/run/SUMMARY.md` | Gate table plus eval summary |
+| `reports/run/junit.xml`, `reports/run/pytest.txt` | Every test outcome |
+| `reports/run/test-results/` | Playwright trace and screenshot of any failing browser test |
+| `reports/run/eval/` | 3 eval runs: summaries, per-report scored values, raw `/extract` output |
+| `reports/run/service.log` | Server log |
+
+CI runs the same command on every push and pull request. It publishes `SUMMARY.md` to the job
+summary and uploads `reports/run/` as the `minicase-evidence-N` artifact, whether the run passes or fails.
+
+Expected result on the submitted commit: `74 tests: 67 passed, 7 xfailed` (strict, linked to D2–D5, D7),
+eval gate PASS, exit 0.
+
+Single parts:
+`python -m pytest tests/api` (starts its own service), `python -m pytest tests/browser`,
+`python -m pytest tests/eval` (no service), `python scripts/run_eval.py --out reports/run/eval`.
+
+### Gates: what makes the build fail
+
+| Gate | Fails (nonzero exit) when |
+|---|---|
+| Protected inputs (CI step) | `catalog.json`, `openapi.yaml`, `documents/`, `expected/` or `extractor.py` differ from the baseline commit |
+| Service start | `/health` is not 200 within 30 s, or the server exits during start-up (exit 3) |
+| pytest | Any failed assertion or error. Also any **XPASS**: known-defect tests are `xfail(strict=True)`, so fixing D2–D5/D7 without removing the marker fails the build |
+| Eval: evaluator | Any `/extract` call that is not 200 or breaks the `Extraction` schema, a missing document or label, or any crash (exit 2) |
+| Eval: stable bound | In any of the 3 runs: pooled correct < 81 of 86, or wrong + extra > 3, or more than 3 High-confidence wrong or extra values (exit 1). See [EVAL.md](docs/EVAL.md#what-varies-and-the-ci-gate) |
+| Eval: scoring logic | `tests/eval/` fails (deterministic, synthetic fixtures) |
+
+The suite uses no sleeps, retries, shared resets or parallel workers. Waits use Playwright's
+`expect` and a health poll at start-up.
+
+Checked by hand: with the D1 fix reverted, `run_checks.py` exits 1 with exactly the 3 D1 failures.
+With D2 fixed temporarily, the strict xfail XPASSes and pytest exits 1.
+
+### What the tests cover
+
+| Area | Files |
+|---|---|
+| Browser workflow | `tests/browser/test_review_workflow.py`: BW1 create from `documents/doc-01.txt` through the page; BW2 edit a scalar; BW3 add an event; BW4 delete an event. Each one reloads, reopens, asserts the page, reads the API, and checks untouched values and siblings by `record_id`. BW5 (`test_d1_edit_with_delete.py`) covers D1 in the page |
+| Contract | `tests/api/test_contract.py`: success and rejection for each operation. Status, content type and schema are validated against `openapi.yaml` |
+| Rules / boundaries | `tests/api/test_rules.py`: term 255 accepted / 256 rejected; age 0, 119 accepted, -1, 121 rejected, 120 (D4); receipt today / tomorrow; onset exactly 10 years before receipt / one day earlier; rejected edit keeps data; POST /cases draft rule |
+| Roles | `tests/api/test_roles.py`: 401 without a valid token; Reader can read; Reader denied extract, create and seed; Reader PATCH (D2) |
+| Storage | `tests/api/test_storage.py`: SQLite opened read-only (`mode=ro`) and compared with a fresh API read for a scalar and an event change |
+| Defect D1 | `tests/api/test_d1_event_edit_with_delete.py`: 2 regression tests and 2 tests of nearby behaviour |
+| Eval | `tests/eval/`, `scripts/run_eval.py` |
+
+Each test creates its own records (seeded through `POST /test-api/seed` or the page), with unique
+terms. Assertions never depend on other tests' data.
+
+### Ambiguities and the assumption tested
+
+| Ambiguity | Assumption | Where tested |
+|---|---|---|
+| Should `POST /cases` validate? openapi lists 422; the code does not validate | The brief decides: nulls are allowed, invalid supplied values return 422 and create no case | `test_rules.py` (D5) |
+| `patient_age` max: code uses `>= 120` | catalog "0 to 120 inclusive" and openapi `maximum: 120` decide | D4 |
+| Which roles may PATCH | openapi "reviewer only" + README "Read only" decide | D2 |
+| "Not in future": whose clock | The server's local date. Tests and server share one machine, so "today" is the same date for both | `test_receipt_date_today_is_accepted_and_tomorrow_rejected` |
+| Onset rule at a leap day | `2016-03-01` is the earliest accepted date for receipt `2026-03-01` | `test_onset_date_ten_years_before_receipt_*` |
+| Both-absent pairs and unmatched events in the eval | Rules in [EVAL.md](docs/EVAL.md#matching-and-counting-rules) | `tests/eval/test_scoring.py` |
+| Reporter type in storage is TEXT (label or digits) | Compared with the API as an integer ID | `test_storage.py` |
+
+### Only verified locally
+
+Every command above was run on Windows 11 with Python 3.12.10. The GitHub Actions workflow was
+validated as YAML, and its protected-input step was run locally. It runs for the first time on push.
+
+### Unfinished work and next check
+
+- **Next check to add first:** null seriousness must not be saved as "not serious" by an unrelated
+  edit (D8). The assertion is in [RISK_MAP.md](docs/RISK_MAP.md#most-consequential-remaining-gap).
+- Not automated: D6, D9, D10, D11 (reproduced once by hand; see FINDINGS).
+- Backend coverage was not measured. It is optional and earns no points.
+
+### Time and AI use
+
+- **Approximate active time:** _TO CONFIRM BEFORE SUBMISSION_ (Ganesh).
+- **AI use:** I used Kiro (an AI coding assistant) to read the starter, propose the plan, and write
+  the tests, harness, eval scorer, CI workflow and these documents under my direction. I reviewed
+  each step and the evidence it produced.
+- **Independent check:** _TO FILL BEFORE SUBMISSION_ (Ganesh: describe one check you did yourself,
+  for example reproducing D1 by hand in the browser on the `baseline` tag).
+
+---
+
 Read **MiniCase-SDET-Exercise.pdf** in this directory for the assignment and scoring. MiniCase is a local web app for reviewing fictional drug-safety reports. Its extractor runs locally with no model account or API key.
 
 ## Run the starter

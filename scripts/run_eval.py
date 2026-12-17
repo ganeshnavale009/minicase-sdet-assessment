@@ -31,8 +31,12 @@ from testkit.server import Service  # noqa: E402
 # values. 86 values are scored per run; 3 are deterministic High-confidence errors, so the best
 # case is 83 correct and the worst case of the known randomness is 81 (both random values missing).
 #   pooled correct >= 81 of 86 scored values  (score >= 0.9419)
+# The random `serious` value is True or None and the label is True, so randomness can only ever
+# produce "missing", never "wrong" or "extra". That makes a second, exact bound stable:
+#   wrong + extra <= 3  (the three deterministic errors), so any new wrong or extra value fails,
 # and no High-confidence error beyond the three deterministic ones.
 GATE_MIN_POOLED_CORRECT = 81
+GATE_MAX_WRONG_PLUS_EXTRA = 3
 GATE_MAX_HIGH_CONFIDENCE_ERRORS = 3
 
 
@@ -111,11 +115,15 @@ def overall(summaries: list[dict], out: Path) -> tuple[str, bool]:
     for i, s in enumerate(summaries):
         if s["pooled"]["correct"] < GATE_MIN_POOLED_CORRECT:
             failures.append(f"run-{i + 1}: pooled correct {s['pooled']['correct']} < {GATE_MIN_POOLED_CORRECT}")
+        wrong_extra = s["pooled"]["wrong"] + s["pooled"]["extra"]
+        if wrong_extra > GATE_MAX_WRONG_PLUS_EXTRA:
+            failures.append(f"run-{i + 1}: wrong + extra {wrong_extra} > {GATE_MAX_WRONG_PLUS_EXTRA}")
         if len(s["high_confidence_errors"]) > GATE_MAX_HIGH_CONFIDENCE_ERRORS:
             failures.append(f"run-{i + 1}: {len(s['high_confidence_errors'])} High-confidence errors "
                             f"> {GATE_MAX_HIGH_CONFIDENCE_ERRORS}")
     lines += ["", "## Stable CI gate", "",
               f"- every run: pooled correct >= {GATE_MIN_POOLED_CORRECT}",
+              f"- every run: wrong + extra <= {GATE_MAX_WRONG_PLUS_EXTRA}",
               f"- every run: High-confidence wrong/extra values <= {GATE_MAX_HIGH_CONFIDENCE_ERRORS}",
               f"- result: {'PASS' if not failures else 'FAIL'}"] + [f"  - {f}" for f in failures]
     lines += ["", "Per-run detail: `run-N/summary.md`, scored values `run-N/per-report.json`, "
